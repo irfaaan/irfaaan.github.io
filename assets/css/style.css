@@ -620,6 +620,22 @@ kbd {
 .tl__meta .chip { margin-left: 0; margin-top: .4rem; display: inline-block; }
 .tl__meta .tl__stack { margin-top: .9rem; }
 
+/* What the role actually produced, sitting under the company name */
+.tl__impact {
+  display: flex; flex-wrap: wrap; gap: .35rem;
+  margin: 0 0 .1rem;
+}
+.tl__impact span {
+  font-size: .76rem; color: var(--text-mute); line-height: 1.4;
+  padding: .24rem .6rem; border-radius: 100px;
+  background: rgba(56, 217, 169, .08);
+  border: 1px solid rgba(56, 217, 169, .2);
+}
+.tl__impact strong {
+  color: var(--accent-2); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .chip {
   display: inline-block; margin-left: .45rem; padding: .12rem .55rem;
   font-size: .71rem; border-radius: 100px; font-weight: 600;
@@ -727,8 +743,21 @@ kbd {
   font-family: var(--ff-mono); font-size: 3.1rem; font-weight: 500;
   color: var(--text); opacity: .045; line-height: 1; pointer-events: none;
 }
+.why__item { display: flex; flex-direction: column; }
 .why__item h3 { font-size: 1.08rem; margin-bottom: .6rem; padding-right: 2rem; }
 .why__item p { color: var(--text-dim); font-size: .94rem; margin: 0; }
+
+/* The claim above, the evidence for it below */
+.why__proof {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  margin-top: auto !important; padding-top: 1rem;
+}
+.why__proof span {
+  font-family: var(--ff-mono); font-size: .71rem; letter-spacing: .01em;
+  padding: .25rem .6rem; border-radius: 100px;
+  background: rgba(56, 217, 169, .09); color: var(--accent-2);
+  border: 1px solid rgba(56, 217, 169, .22);
+}
 
 /* ───────────────────────── How I work ───────────────────────── */
 
@@ -769,9 +798,13 @@ kbd {
 .cta__text { min-width: 0; }
 .cta__title { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; margin-bottom: .8rem; }
 .cta__lede { margin: 0; color: var(--text-dim); }
-.cta__actions { min-width: 0; }
-.cta__row { display: flex; flex-wrap: wrap; gap: .75rem; }
-.cta__row .btn { flex: 1 1 auto; }
+.cta__actions {
+  min-width: 0; display: grid; gap: .9rem;
+  padding: 1.3rem; border-radius: var(--radius);
+  background: rgba(255, 255, 255, .022); border: 1px solid var(--border);
+}
+.cta__row { display: grid; gap: .7rem; }
+.cta__row .btn { width: 100%; }
 .cta__note {
   display: flex; align-items: flex-start; gap: .55rem;
   margin: 1.1rem 0 0; font-size: .84rem; color: var(--text-mute); line-height: 1.5;
@@ -1089,7 +1122,45 @@ body.is-locked { overflow: hidden; }
   .aurora { filter: blur(70px); }
 }
 
+/* A recruiter who hits Ctrl+P should get a readable document, not a
+   dark screenshot with half the ink missing. */
 @media print {
-  .nav, .totop, .hero__cta, .footer__built, .grain, .aurora, .scroll-cue, .console__routes { display: none; }
-  body { background: #fff; color: #000; }
+  .nav, .totop, .toast, .grain, .aurora, .hero__spot, .scroll-cue,
+  .progress, .hero__cta, .console__routes, .console__bar, .trace,
+  .card__more, .kbd-hint, .footer__col, .modal, .palette { display: none !important; }
+
+  :root {
+    --bg: #fff; --bg-alt: #fff; --surface: #fff; --surface-2: #fff;
+    --text: #111; --text-dim: #333; --text-mute: #555;
+    --border: #ccc; --border-hi: #bbb;
+    --accent: #14508f; --accent-2: #0a6b52; --gold: #8a5a00;
+  }
+
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .wrap { width: 100%; }
+  .section { padding: 1.2rem 0; break-inside: avoid; }
+  .section--alt { border: 0; }
+
+  .hero { padding: 0 0 1rem; }
+  .hero__title { font-size: 30pt; }
+  .hero__line--grad { color: #14508f !important; -webkit-text-fill-color: #14508f; animation: none; }
+  .hero__grid, .about, .cta, .tl__body, .section__head { display: block; }
+
+  a { color: #14508f; text-decoration: underline; }
+  /* print the destination of real links, not just the label */
+  .footer__bar a[href^="http"]::after,
+  .contact__item[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+
+  .skill, .card, .why__item, .tl__body, .contact__item, .shipped, .console, .cta,
+  .howto li, .stats, .stats li, .shipped__head, .shipped__foot, .console__meta,
+  .console__foot, .cta__actions, .feature, .chart, .footer {
+    border-color: #ccc !important; box-shadow: none !important;
+    background: #fff !important; break-inside: avoid;
+  }
+  .stats li { border: 1px solid #ccc !important; }
+  .stats strong { -webkit-text-fill-color: #14508f; color: #14508f; }
+  .stats span, .shipped__who, .console__foot, .tl__stack span, .tags li,
+  .badge, .shipped__foot span { color: #444 !important; }
+  .console__out { color: #222; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
