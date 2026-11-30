@@ -22,9 +22,10 @@
 
 <link rel="canonical" href="https://irfaaan.github.io/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+<!-- Fonts are self-hosted: no third-party connection, no render-blocking stylesheet -->
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.remove('no-js');</script>
 
@@ -183,12 +184,48 @@
             <button class="route route--post" data-ep="hire"><span class="verb verb--post">POST</span>/hire</button>
           </div>
 
+          <!-- Request trace: the hop-by-hop path a request takes through my stack -->
+          <div class="trace" id="trace" aria-hidden="true">
+            <div class="trace__track">
+              <div class="hop" data-hop="0">
+                <span class="hop__ring"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                <span class="hop__name">Client</span>
+                <span class="hop__ms">—</span>
+              </div>
+              <div class="wire" data-wire="0"><i></i></div>
+
+              <div class="hop" data-hop="1">
+                <span class="hop__ring"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9"/><path d="M4 7.5l8 4.5 8-4.5"/></svg></span>
+                <span class="hop__name">nginx</span>
+                <span class="hop__ms">—</span>
+              </div>
+              <div class="wire" data-wire="1"><i></i></div>
+
+              <div class="hop" data-hop="2">
+                <span class="hop__ring"><svg class="ico" viewBox="0 0 24 24"><path d="M8 17l-4-5 4-5m8 10l4-5-4-5M14 4l-4 16"/></svg></span>
+                <span class="hop__name">Laravel</span>
+                <span class="hop__ms">—</span>
+              </div>
+              <div class="wire" data-wire="2"><i></i></div>
+
+              <div class="hop" data-hop="3">
+                <span class="hop__ring"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6M4 11.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span>
+                <span class="hop__name" id="hopStore">MySQL</span>
+                <span class="hop__ms">—</span>
+              </div>
+            </div>
+          </div>
+
           <div class="console__meta">
             <span class="status" id="conStatus"><span class="status__dot"></span><span id="conCode">200 OK</span></span>
             <span class="console__time" id="conTime">— ms</span>
           </div>
 
           <pre class="console__out" id="conOut" aria-live="polite" aria-atomic="true"></pre>
+
+          <p class="console__foot">
+            Simulated round trip — the latency is theatre, the data is real.
+          </p>
         </div>
       </div>
     </div>

@@ -205,6 +205,8 @@
   var ENDPOINTS = {
     profile: {
       code: '200 OK',
+      hops: [2, 3, 11, 6],
+      store: 'MySQL',
       data: {
         name: 'Muhammad Irfan',
         role: 'Full-Stack Laravel Developer',
@@ -217,6 +219,8 @@
     },
     projects: {
       code: '200 OK',
+      hops: [2, 4, 18, 13],
+      store: 'MySQL',
       data: [
         { name: 'GMC PRO',          owner: 'me',          status: 'live', stack: ['Python', 'Oracle Cloud'] },
         { name: 'Soccer Platform',  owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'Vue.js'] },
@@ -227,6 +231,8 @@
     },
     stack: {
       code: '200 OK',
+      hops: [1, 2, 7, 2],
+      store: 'Redis',
       data: {
         backend:  ['Laravel', 'PHP', 'Eloquent', 'REST APIs', 'Node.js', 'Python'],
         frontend: ['Vue.js', 'Inertia.js', 'JavaScript', 'jQuery'],
@@ -237,6 +243,8 @@
     },
     availability: {
       code: '200 OK',
+      hops: [2, 3, 6, 2],
+      store: 'Redis',
       data: {
         status: 'open',
         types: ['full-time remote', 'contract', 'freelance'],
@@ -249,6 +257,8 @@
     hire: {
       code: '201 Created',
       kind: 'created',
+      hops: [3, 4, 21, 16],
+      store: 'MySQL',
       data: {
         message: "Great — that's the right endpoint.",
         next_step: 'muhammadirfan421@gmail.com',
@@ -298,7 +308,72 @@
   var conTime   = document.getElementById('conTime');
   var conStatus = document.getElementById('conStatus');
   var routes    = document.querySelectorAll('.route');
+  var hops      = document.querySelectorAll('.hop');
+  var wires     = document.querySelectorAll('.wire');
+  var hopStore  = document.getElementById('hopStore');
   var reqToken  = 0;
+  var timers    = [];
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  function resetTrace() {
+    Array.prototype.forEach.call(hops, function (h) {
+      h.classList.remove('is-hot', 'is-done');
+      h.querySelector('.hop__ms').textContent = '—';
+    });
+    Array.prototype.forEach.call(wires, function (w) { w.classList.remove('is-live'); });
+  }
+
+  /* Walks the request through Client → nginx → Laravel → store, then calls back. */
+  function runTrace(ep, token, onDone) {
+    resetTrace();
+    if (hopStore) hopStore.textContent = ep.store || 'MySQL';
+
+    var budget = ep.hops || [2, 3, 14, 9];
+    var total = 0;
+    var at = 0;
+
+    function step(i) {
+      if (token !== reqToken) return;
+      if (i >= hops.length) { onDone(total); return; }
+
+      var hop = hops[i];
+      var ms = budget[i];
+      hop.classList.add('is-hot');
+
+      later(function () {
+        if (token !== reqToken) return;
+        hop.classList.remove('is-hot');
+        hop.classList.add('is-done');
+        hop.querySelector('.hop__ms').textContent = ms + 'ms';
+        total += ms;
+
+        if (wires[i]) wires[i].classList.add('is-live');
+        later(function () { step(i + 1); }, wires[i] ? 240 : 120);
+      }, 150 + ms * 6);
+
+      at += ms;
+    }
+
+    step(0);
+  }
+
+  function renderBody(body, token) {
+    if (reduceMotion) { conOut.innerHTML = body; return; }
+    var lines = body.split('\n');
+    var i = 0;
+    (function nextLine() {
+      if (token !== reqToken) return;
+      i++;
+      conOut.innerHTML = lines.slice(0, i).join('\n') +
+        (i < lines.length ? '<span class="con-caret"></span>' : '');
+      if (i < lines.length) later(nextLine, 22);
+    })();
+  }
 
   function callEndpoint(name, animate) {
     if (!conOut) return;
@@ -306,43 +381,36 @@
     if (!ep) return;
 
     var token = ++reqToken;
+    clearTimers();
     var body = highlight(ep.data, 0);
 
-    if (!animate) {
+    if (!animate || reduceMotion) {
+      resetTrace();
+      Array.prototype.forEach.call(hops, function (h, i) {
+        h.classList.add('is-done');
+        h.querySelector('.hop__ms').textContent = (ep.hops || [2, 3, 14, 9])[i] + 'ms';
+      });
+      Array.prototype.forEach.call(wires, function (w) { w.classList.add('is-live'); });
+      if (hopStore) hopStore.textContent = ep.store || 'MySQL';
       conStatus.className = 'status' + (ep.kind === 'created' ? ' is-created' : '');
       conCode.textContent = ep.code;
-      conTime.textContent = '12 ms';
+      conTime.textContent = (ep.hops || [2, 3, 14, 9]).reduce(function (a, b) { return a + b; }, 0) + ' ms';
       conOut.innerHTML = body;
       return;
     }
 
-    /* Pending state, then a short fake round trip */
     conStatus.className = 'status is-busy';
     conCode.textContent = 'pending…';
     conTime.textContent = '— ms';
     conOut.innerHTML = '<span class="j-punct">awaiting response</span><span class="con-caret"></span>';
 
-    var latency = 180 + Math.floor(Math.random() * 220);
-
-    setTimeout(function () {
-      if (token !== reqToken) return;                 // a newer click won
+    runTrace(ep, token, function (total) {
+      if (token !== reqToken) return;
       conStatus.className = 'status' + (ep.kind === 'created' ? ' is-created' : '');
       conCode.textContent = ep.code;
-      conTime.textContent = latency + ' ms';
-
-      if (reduceMotion) { conOut.innerHTML = body; return; }
-
-      /* Reveal the response line by line */
-      var lines = body.split('\n');
-      var i = 0;
-      (function nextLine() {
-        if (token !== reqToken) return;
-        i++;
-        conOut.innerHTML = lines.slice(0, i).join('\n') +
-          (i < lines.length ? '<span class="con-caret"></span>' : '');
-        if (i < lines.length) setTimeout(nextLine, 28);
-      })();
-    }, latency);
+      conTime.textContent = total + ' ms';
+      renderBody(body, token);
+    });
   }
 
   if (routes.length) {

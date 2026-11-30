@@ -3,6 +3,22 @@
    Hand-written CSS. No framework.
    ============================================================ */
 
+/* Self-hosted latin subsets. Variable fonts, so one file covers every weight. */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg:        #070a10;
   --bg-alt:    #0a0e16;
@@ -201,9 +217,11 @@ kbd {
           mask-image: radial-gradient(ellipse 78% 68% at 50% 30%, #000 30%, transparent 100%);
 }
 
-/* Slow-drifting aurora */
-.aurora { position: absolute; inset: -20% -10% auto -10%; height: 900px; pointer-events: none; filter: blur(70px); }
-.aurora__blob { position: absolute; border-radius: 50%; opacity: .5; }
+/* Slow-drifting aurora.
+   No filter: blur() here — the radial gradients are already soft, and a
+   large blurred layer re-rasterises on every scroll frame. */
+.aurora { position: absolute; inset: -20% -10% auto -10%; height: 900px; pointer-events: none; }
+.aurora__blob { position: absolute; border-radius: 50%; opacity: .55; will-change: transform; }
 .aurora__blob--1 {
   width: 560px; height: 420px; top: 4%; left: 8%;
   background: radial-gradient(circle, rgba(77, 159, 255, .55), transparent 68%);
@@ -255,8 +273,16 @@ kbd {
 .hero__line--grad {
   /* inline-block so the gradient spans the glyphs, not the whole line box */
   display: inline-block;
-  background: linear-gradient(96deg, var(--accent) 0%, var(--accent-2) 48%, var(--accent-3) 100%);
+  background: linear-gradient(96deg,
+    var(--accent) 0%, var(--accent-2) 28%, var(--accent-3) 52%,
+    var(--accent-2) 76%, var(--accent) 100%);
+  background-size: 260% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 11s ease-in-out infinite;
+}
+@keyframes sheen {
+  0%, 100% { background-position:   0% 50%; }
+  50%      { background-position: 100% 50%; }
 }
 .hero__role {
   font-size: clamp(1.05rem, 2.6vw, 1.5rem); font-weight: 600;
@@ -310,6 +336,13 @@ kbd {
 
 .section { position: relative; z-index: 2; padding: 6.5rem 0; }
 .section--alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
+
+/* Skip layout and paint for sections still off-screen.
+   contain-intrinsic-size keeps the scrollbar from jumping. */
+#skills, #experience, #projects, #why, #contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 
 .section__eyebrow {
   font-family: var(--ff-mono); font-size: .78rem; letter-spacing: .14em;
@@ -370,6 +403,62 @@ kbd {
 .verb { font-weight: 600; font-size: .66rem; letter-spacing: .04em; }
 .verb--get  { color: var(--accent-2); }
 .verb--post { color: var(--gold); }
+
+/* ─── Request trace ─── */
+
+.trace {
+  padding: 1.15rem .9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(77, 159, 255, .05), transparent 70%),
+    rgba(10, 14, 22, .5);
+}
+.trace__track { display: flex; align-items: flex-start; justify-content: space-between; }
+
+.hop { display: grid; justify-items: center; gap: .3rem; flex: 0 0 auto; width: 64px; }
+.hop__ring {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 11px; color: var(--text-mute);
+  background: var(--surface-2); border: 1px solid var(--border);
+  transition: color .18s ease, border-color .18s ease, box-shadow .25s ease, transform .18s ease;
+}
+.hop__ring .ico { width: 17px; height: 17px; }
+.hop__name {
+  font-family: var(--ff-mono); font-size: .66rem; letter-spacing: .02em;
+  color: var(--text-mute); transition: color .18s ease; text-align: center;
+}
+.hop__ms {
+  font-family: var(--ff-mono); font-size: .64rem; color: var(--text-mute);
+  opacity: .5; font-variant-numeric: tabular-nums; transition: color .18s ease, opacity .18s ease;
+}
+
+.hop.is-hot .hop__ring {
+  color: var(--accent); border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(77, 159, 255, .1), 0 0 20px -4px rgba(77, 159, 255, .8);
+  transform: translateY(-2px);
+}
+.hop.is-hot .hop__name { color: var(--text); }
+.hop.is-done .hop__ring { color: var(--accent-2); border-color: rgba(56, 217, 169, .45); }
+.hop.is-done .hop__ms { color: var(--accent-2); opacity: 1; }
+
+/* Connector that charges as the request passes through */
+.wire {
+  flex: 1 1 auto; height: 2px; margin-top: 18px; position: relative;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.wire i {
+  position: absolute; inset: 0 100% 0 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: right .28s linear;
+}
+.wire.is-live i { right: 0; }
+
+.console__foot {
+  margin: 0; padding: .6rem .95rem .75rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--ff-mono); font-size: .67rem; color: var(--text-mute);
+  text-align: center; letter-spacing: .01em;
+}
 
 .console__meta {
   display: flex; align-items: center; justify-content: space-between;
@@ -811,6 +900,14 @@ body.is-locked { overflow: hidden; }
   .hero__cta .btn { width: 100%; }
   .console__routes { gap: .35rem; }
   .route { font-size: .7rem; padding: .3rem .5rem; }
+
+  .trace { padding-inline: .6rem; }
+  .hop { width: 54px; }
+  .hop__ring { width: 32px; height: 32px; border-radius: 9px; }
+  .hop__ring .ico { width: 15px; height: 15px; }
+  .hop__name { font-size: .6rem; }
+  .hop__ms { font-size: .58rem; }
+  .wire { margin-top: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
