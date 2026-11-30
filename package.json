@@ -1,0 +1,13 @@
+{
+  "name": "irfaaan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio site and CV for Muhammad Irfan — irfaaan.github.io",
+  "scripts": {
+    "cv": "node tools/build-cv.js",
+    "serve": "npx --yes http-server . -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

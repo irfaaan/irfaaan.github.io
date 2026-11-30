@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muhammad Irfan — Full-Stack Laravel Developer — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* ---------- page ---------- */
+  @page { size: A4; margin: 13mm 14mm; }
+
+  :root {
+    --ink:    #14191f;
+    --body:   #333d49;
+    --dim:    #5d6b7a;
+    --line:   #d9e0e8;
+    --accent: #1f5fa8;
+    --accent-soft: #eef4fb;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.9pt;
+    line-height: 1.45;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  p  { margin: 0 0 5pt; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a  { color: var(--accent); text-decoration: none; }
+
+  /* ---------- header ---------- */
+  header { border-bottom: 2.2pt solid var(--accent); padding-bottom: 8pt; margin-bottom: 11pt; }
+
+  .name {
+    font-size: 25pt; font-weight: 800; letter-spacing: -.025em;
+    color: var(--ink); margin: 0; line-height: 1.05;
+  }
+  .title {
+    font-size: 11.5pt; font-weight: 600; color: var(--accent);
+    margin: 2pt 0 7pt; letter-spacing: -.01em;
+  }
+  .tagline { font-size: 9.3pt; color: var(--dim); margin: 0 0 7pt; }
+
+  .contact { display: flex; flex-wrap: wrap; gap: 3pt 0; font-size: 9pt; color: var(--body); }
+  .contact span { display: inline-flex; align-items: center; }
+  .contact span:not(:last-child)::after {
+    content: ""; display: inline-block; width: 2.6pt; height: 2.6pt; border-radius: 50%;
+    background: var(--line); margin: 0 7pt;
+  }
+  .contact a { font-weight: 500; }
+
+  /* ---------- sections ---------- */
+  section { margin-bottom: 9pt; }
+  section.keep { page-break-inside: avoid; }
+
+  h2 {
+    font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .11em;
+    color: var(--accent); margin: 0 0 6pt; padding-bottom: 2.5pt;
+    border-bottom: .8pt solid var(--line);
+  }
+
+  /* ---------- entries ---------- */
+  .entry { margin-bottom: 7.5pt; page-break-inside: avoid; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .entry__role { font-size: 10.6pt; font-weight: 700; color: var(--ink); margin: 0; letter-spacing: -.01em; }
+  .entry__date { font-size: 8.6pt; font-weight: 600; color: var(--dim); white-space: nowrap; }
+  .entry__org  { font-size: 9.4pt; font-weight: 600; color: var(--accent); margin: .5pt 0 3.5pt; }
+  .entry__org .tagpill {
+    display: inline-block; margin-left: 4pt; padding: .5pt 4.5pt;
+    font-size: 7.4pt; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    border: .6pt solid #cfe0f2; border-radius: 7pt; vertical-align: 1pt;
+  }
+
+  .bullets li { position: relative; padding-left: 9pt; margin-bottom: 2.4pt; }
+  .bullets li::before {
+    content: ""; position: absolute; left: 1.5pt; top: 4.8pt;
+    width: 2.6pt; height: 2.6pt; border-radius: 50%; background: var(--accent);
+  }
+  strong { color: var(--ink); font-weight: 600; }
+
+  .stack { font-size: 8.5pt; color: var(--dim); margin-top: 3pt; }
+  .stack b { color: var(--body); font-weight: 600; }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: 76pt 1fr; gap: 3.5pt 9pt; font-size: 9.2pt; }
+  .skills dt { font-weight: 700; color: var(--ink); }
+  .skills dd { margin: 0; color: var(--body); }
+
+  /* ---------- two-up footer blocks ---------- */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+  .duo p { font-size: 9.2pt; }
+  .duo li { position: relative; padding-left: 9pt; margin-bottom: 2.2pt; font-size: 9.2pt; }
+  .duo li::before {
+    content: ""; position: absolute; left: 1.5pt; top: 4.6pt;
+    width: 2.6pt; height: 2.6pt; border-radius: 50%; background: var(--accent);
+  }
+
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="name">Muhammad Irfan</h1>
+  <p class="title">Full-Stack Laravel Developer</p>
+  <p class="tagline">I build Laravel backends, the REST APIs clients run on, and the admin panels teams use every day.</p>
+  <div class="contact">
+    <span><a href="mailto:muhammadirfan421@gmail.com">muhammadirfan421@gmail.com</a></span>
+    <span>__PHONE__</span>
+    <span><a href="https://www.linkedin.com/in/irf4n">linkedin.com/in/irf4n</a></span>
+    <span><a href="https://github.com/irfaaan">github.com/irfaaan</a></span>
+    <span><a href="https://irfaaan.github.io">irfaaan.github.io</a></span>
+    <span>__LOCATION__</span>
+  </div>
+</header>
+
+<section class="keep">
+  <h2>Profile</h2>
+  <p>
+    Laravel developer with <strong>2+ years of production experience</strong> building and maintaining
+    applications that are live and in daily use. Most of my work is backend: REST APIs consumed by web and
+    mobile clients, admin panels for running a platform day to day, and deployment on Linux servers I manage
+    myself. I also work with Vue.js on the frontend and build real-time features where a project needs them.
+  </p>
+  <p style="margin-bottom:0;">
+    Shipped production work includes a sports platform, a fitness app backend, a multi-service platform and a
+    restaurant table-booking system — alongside my own live product, GMC PRO. Comfortable owning a feature
+    from database schema through to the server it runs on, and fixing issues on live infrastructure.
+  </p>
+</section>
+
+<section class="keep">
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Backend</dt>
+    <dd>Laravel, PHP, Eloquent ORM, Blade, Livewire, REST APIs, Node.js, Python</dd>
+
+    <dt>Frontend</dt>
+    <dd>Vue.js, Inertia.js, JavaScript, jQuery, HTML5, CSS3, Bootstrap</dd>
+
+    <dt>Data &amp; real-time</dt>
+    <dd>MySQL, PostgreSQL, Redis, WebSockets, FCM push notifications, queues</dd>
+
+    <dt>Servers &amp; tools</dt>
+    <dd>Linux / Ubuntu, nginx, Apache, SSL, OVH, Oracle Cloud, systemd, backups, deployment, Git / GitHub</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">Laravel Developer</h3>
+      <span class="entry__date">2024 — Present</span>
+    </div>
+    <p class="entry__org">Alright Tech <span class="tagpill">Intern → Full-time</span></p>
+    <ul class="bullets">
+      <li>Build and maintain the backends for three live products: <strong>Soccer</strong> (sports platform), the <strong>Martial App</strong> (fitness) and <strong>Better Horizon</strong> (multi-service).</li>
+      <li>Develop REST APIs for web and mobile clients, plus the admin panels and real-time features that sit behind them.</li>
+      <li>Own production deployments, server access and database backup routines across these products.</li>
+      <li>Deliver CodeCanyon projects end to end, including their server configuration and setup.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Laravel · REST APIs · MySQL · Vue.js · Linux</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">Server Manager &amp; Backend Engineer</h3>
+      <span class="entry__date">Client project</span>
+    </div>
+    <p class="entry__org">OVH Infrastructure <span class="tagpill">Contract</span></p>
+    <ul class="bullets">
+      <li>Manage <strong>3 live OVH servers</strong> serving roughly <strong>400 concurrent users</strong>, with responsibility for uptime and incident response.</li>
+      <li>Diagnosed and resolved InspIRCd stability failures, and fixed QwebIRC real-IP forwarding and SSL configuration.</li>
+      <li>Built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget.</li>
+      <li>Load-tested the stack to <strong>800 concurrent users</strong> before sign-off.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Linux · nginx · WebSockets · SSL · InspIRCd · Node.js</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">Backend Developer</h3>
+      <span class="entry__date">2023 — 2024</span>
+    </div>
+    <p class="entry__org">Nafisol — My Events</p>
+    <ul class="bullets">
+      <li>Built the My Events platform in Laravel: a restaurant site with dining-table booking, live table availability and reservations by date, time and guest count.</li>
+      <li>Designed and built the admin dashboard, which still runs with the platform in production.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Laravel · jQuery · MySQL</p>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Projects</h2>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">GMC PRO — Live Gold Analysis Platform</h3>
+      <span class="entry__date">Own product · Live</span>
+    </div>
+    <p class="entry__org">goldchart.duckdns.org</p>
+    <ul class="bullets">
+      <li>Full-screen XAU/USD analysis platform on a Python backend running <strong>live OANDA market data</strong>.</li>
+      <li>Around <strong>80 analysis tools</strong> feeding a verdict engine that consolidates every separate reading into one view — Wick Liquidity zones, Fire Zone and 007 levels, Today Levels, Week Analyze and Entry Bell alerts.</li>
+      <li>Designed, deployed and maintained single-handedly on an Oracle Cloud VPS.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Python · live market data · Oracle Cloud · Linux</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">Production work at Alright Tech &amp; Nafisol</h3>
+      <span class="entry__date">Live</span>
+    </div>
+    <ul class="bullets">
+      <li><strong>Soccer Platform</strong> — backend for a live sports platform: matches and teams, live data endpoints and the admin tooling behind the product. <em>Laravel · REST API · Vue.js</em></li>
+      <li><strong>Martial App</strong> — fitness app backend with training programs, user progress tracking, push notifications and an admin panel. <em>Laravel · FCM · MySQL</em></li>
+      <li><strong>Better Horizon</strong> — multi-service platform built on a modular architecture with role-based admin. <em>Laravel · MySQL</em></li>
+      <li><strong>My Events (Nafisol)</strong> — restaurant site with dining-table booking: live availability and reservations by date, time and guest count, plus a full admin dashboard. <em>Laravel · jQuery · MySQL</em></li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">OVH IRC Infrastructure</h3>
+      <span class="entry__date">Live</span>
+    </div>
+    <ul class="bullets">
+      <li>Three live servers at roughly 400 concurrent users: InspIRCd stability fixes, QwebIRC real-IP and SSL resolution, an AI moderation bot and a custom WebSocket bridge for the Mibbit widget. Load-tested to 800 concurrent users.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Linux · nginx · WebSockets · SSL</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry__head">
+      <h3 class="entry__role">Mall of Karor — Superstore OS</h3>
+      <span class="entry__date">Concept · Not started</span>
+    </div>
+    <ul class="bullets">
+      <li>Architecture scope for a 25-module online superstore: customer app, rider app and admin panel, with a REST API specification, database schema and a phased build plan. Design work only — the build has not begun.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Laravel · Flutter · MySQL</p>
+  </div>
+</section>
+
+<section>
+  <h2>Education &amp; Certifications</h2>
+  <div class="duo">
+    <div>
+      <h3 class="entry__role" style="font-size:9.8pt;">Education</h3>
+      <p style="margin-top:2pt;">ICS — Intermediate in Computer Science, 2016</p>
+    </div>
+    <div>
+      <h3 class="entry__role" style="font-size:9.8pt;">Certifications</h3>
+      <ul style="margin-top:2pt;">
+        <li>Online certificates — Google, GreatLearning, Eduonix</li>
+        <li>Eduonix — White Hat Hacker / Penetration Tester</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Availability</h2>
+  <p style="margin:0;">
+    Based in Pakistan and working remotely. Available for <strong>full-time remote roles, contract work and
+    freelance projects</strong> in Laravel and full-stack web development. Portfolio at
+    <a href="https://irfaaan.github.io">irfaaan.github.io</a>, code at
+    <a href="https://github.com/irfaaan">github.com/irfaaan</a>.
+  </p>
+</section>
+
+</body>
+</html>
