@@ -4,23 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Irfan — Full-Stack Laravel Developer</title>
-<meta name="description" content="Full-Stack Laravel developer with 2+ years of production experience. Laravel backends, REST APIs, admin panels, real-time features and Linux server deployment.">
+<meta name="description" content="Full-Stack Laravel developer. I build Laravel backends, REST APIs and admin panels, and keep them running on Linux servers. Five products live in production.">
 <meta name="author" content="Muhammad Irfan">
 <meta name="theme-color" content="#0a0e14">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Muhammad Irfan — Full-Stack Laravel Developer">
-<meta property="og:description" content="Laravel backends, REST APIs, admin panels and Linux deployment. 2+ years shipping production software.">
+<meta property="og:description" content="Laravel backends, REST APIs, admin panels and Linux deployment. Five products live in production.">
 <meta property="og:url" content="https://irfaaan.github.io/">
 <meta property="og:image" content="https://irfaaan.github.io/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muhammad Irfan — Full-Stack Laravel Developer">
-<meta name="twitter:description" content="Laravel backends, REST APIs, admin panels and Linux deployment. 2+ years shipping production software.">
+<meta name="twitter:description" content="Laravel backends, REST APIs, admin panels and Linux deployment. Five products live in production.">
 <meta name="twitter:image" content="https://irfaaan.github.io/assets/img/og-cover.png">
 
 <link rel="canonical" href="https://irfaaan.github.io/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
 
 <script type="application/ld+json">
 {
@@ -32,24 +37,13 @@
   "image": "https://irfaaan.github.io/assets/img/og-cover.png",
   "jobTitle": "Full-Stack Laravel Developer",
   "email": "mailto:muhammadirfan421@gmail.com",
-  "description": "Full-Stack Laravel developer with 2+ years of production experience building Laravel backends, REST APIs, admin panels and real-time features, and deploying them on Linux servers.",
+  "description": "Full-Stack Laravel developer building Laravel backends, REST APIs, admin panels and real-time features, and deploying them on Linux servers.",
   "address": { "@type": "PostalAddress", "addressCountry": "PK" },
-  "sameAs": [
-    "https://github.com/irfaaan",
-    "https://www.linkedin.com/in/irf4n"
-  ],
-  "knowsAbout": [
-    "Laravel", "PHP", "REST API design", "MySQL", "PostgreSQL", "Vue.js",
-    "Node.js", "Python", "WebSockets", "Redis", "Linux", "nginx", "Deployment"
-  ],
+  "sameAs": ["https://github.com/irfaaan", "https://www.linkedin.com/in/irf4n"],
+  "knowsAbout": ["Laravel","PHP","REST API design","MySQL","PostgreSQL","Vue.js","Node.js","Python","WebSockets","Redis","Linux","nginx","Deployment"],
   "worksFor": { "@type": "Organization", "name": "Alright Tech" }
 }
 </script>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
@@ -69,8 +63,8 @@
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn--sm btn--primary nav__cv" href="cv/Muhammad-Irfan-CV.pdf" download>Download CV</a>
+      <a href="#why">Why me</a>
+      <a class="btn btn--sm btn--primary nav__cv" href="#contact">Hire me</a>
     </nav>
 
     <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -84,33 +78,43 @@
   <!-- ───────────────────────── Hero ───────────────────────── -->
   <section class="hero" id="top">
     <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
+
     <div class="wrap hero__inner">
       <p class="hero__status"><span class="dot"></span> Available for remote roles &amp; freelance</p>
 
-      <h1 class="hero__title">
-        Muhammad&nbsp;Irfan
-      </h1>
+      <h1 class="hero__title">Muhammad&nbsp;Irfan</h1>
       <p class="hero__role">Full-Stack <span class="grad">Laravel</span> Developer</p>
+
+      <p class="hero__typed" aria-live="off">
+        <span class="hero__prompt">&gt;</span>
+        <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="sr-only">I build REST APIs, admin panels, real-time dashboards and Linux deployments.</p>
 
       <p class="hero__lede">
         I build Laravel backends and the admin panels that go with them — REST APIs that web and
         mobile clients depend on, real-time features, and the Linux servers it all runs on.
-        Two years of work that is live in production today.
+        Five products of mine are live in production right now.
       </p>
 
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#projects">View my work</a>
+        <a class="btn btn--primary" href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+          Hire me
+        </a>
         <a class="btn btn--ghost" href="cv/Muhammad-Irfan-CV.pdf" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
           Download CV
         </a>
+        <a class="btn btn--quiet" href="#projects">See the work →</a>
       </div>
 
-      <ul class="stats" aria-label="Key figures">
-        <li><strong>2+</strong><span>Years in production</span></li>
-        <li><strong>5</strong><span>Live products shipped</span></li>
-        <li><strong>3</strong><span>Production servers managed</span></li>
-        <li><strong>80+</strong><span>Analysis tools in GMC PRO</span></li>
+      <ul class="stats" id="stats" aria-label="Key figures">
+        <li><strong data-count="2" data-suffix="+">2+</strong><span>Years in production</span></li>
+        <li><strong data-count="5">5</strong><span>Live products shipped</span></li>
+        <li><strong data-count="800">800</strong><span>Concurrent users load-tested</span></li>
+        <li><strong data-count="80" data-suffix="+">80+</strong><span>Analysis tools in GMC PRO</span></li>
       </ul>
     </div>
   </section>
@@ -124,35 +128,34 @@
       <div class="about">
         <div class="about__text">
           <p>
-            I have <strong>2+ years of production experience in Laravel</strong>. Most of my work sits on the
-            backend: REST APIs consumed by web and mobile clients, admin panels teams use to run a platform
-            day to day, and deployment on Linux servers I look after myself.
+            I build <strong>Laravel backends</strong> for products that real people use every day. Most of my
+            work sits on the backend: REST APIs consumed by web and mobile clients, admin panels teams use to
+            run a platform day to day, and deployment on Linux servers I look after myself.
           </p>
           <p>
-            I work with Vue.js on the frontend and have built real-time features where a project needed them —
-            WebSockets for live dashboards, FCM push notifications for mobile. My production work so far
-            includes a sports platform, a fitness app backend, a multi-service platform and a restaurant
-            dining and table-booking system.
+            I work with Vue.js on the frontend and build real-time features where a project needs them —
+            WebSockets for live dashboards, FCM push notifications for mobile. My production work includes a
+            sports platform, a fitness app backend, a multi-service platform and a restaurant table-booking
+            system.
           </p>
           <p>
-            Alongside client work I build and run my own products. <strong>GMC PRO</strong> is a live
-            XAU/USD analysis platform with around 80 analysis tools — I designed it, deployed it, and I
-            keep it running. I also manage live OVH infrastructure serving hundreds of concurrent users,
-            where the job is less about writing features and more about keeping things stable under load.
+            Alongside client work I run my own product. <strong>GMC PRO</strong> is a live XAU/USD analysis
+            platform with around 80 analysis tools — I designed it, deployed it, and I keep it online. I also
+            manage live OVH infrastructure serving hundreds of concurrent users, where the job is less about
+            adding features and more about keeping things stable under load.
           </p>
         </div>
 
-        <aside class="about__card">
-          <h3>At a glance</h3>
-          <dl>
-            <div><dt>Focus</dt><dd>Laravel backends &amp; REST APIs</dd></div>
-            <div><dt>Also strong in</dt><dd>Linux, nginx, deployment</dd></div>
-            <div><dt>Working style</dt><dd>Remote, async-friendly</dd></div>
-            <div><dt>Education</dt><dd>ICS — Computer Science, 2016</dd></div>
-            <div><dt>Open to</dt><dd>Full-time · Contract · Freelance</dd></div>
-          </dl>
-          <a class="about__link" href="#contact">Get in touch →</a>
-        </aside>
+        <!-- Terminal -->
+        <div class="term" id="term">
+          <div class="term__bar" aria-hidden="true">
+            <span class="term__dot term__dot--r"></span>
+            <span class="term__dot term__dot--y"></span>
+            <span class="term__dot term__dot--g"></span>
+            <span class="term__title">irfan@portfolio: ~</span>
+          </div>
+          <pre class="term__body" id="termBody" aria-label="Summary of skills and live products"></pre>
+        </div>
       </div>
     </div>
   </section>
@@ -211,9 +214,8 @@
           <div class="tl__body">
             <div class="tl__head">
               <h3>Laravel Developer</h3>
-              <span class="tl__date">2024 — Present</span>
             </div>
-            <p class="tl__org">Alright Tech <span class="chip">Intern → Full-time</span></p>
+            <p class="tl__org">Alright Tech <span class="chip chip--now">Current role</span></p>
             <ul class="tl__points">
               <li>Build and maintain the backends for three live products: <strong>Soccer</strong> (sports platform), the <strong>Martial App</strong> (fitness) and <strong>Better Horizon</strong> (multi-service).</li>
               <li>REST APIs for web and mobile clients, plus the admin panels and real-time features behind them.</li>
@@ -229,7 +231,6 @@
           <div class="tl__body">
             <div class="tl__head">
               <h3>Server Manager &amp; Backend Engineer</h3>
-              <span class="tl__date">Client project</span>
             </div>
             <p class="tl__org">OVH Infrastructure <span class="chip">Contract</span></p>
             <ul class="tl__points">
@@ -247,9 +248,8 @@
           <div class="tl__body">
             <div class="tl__head">
               <h3>Backend Developer</h3>
-              <span class="tl__date">2023 — 2024</span>
             </div>
-            <p class="tl__org">Nafisol — My Events</p>
+            <p class="tl__org">Nafisol — My Events <span class="chip chip--past">Previous role</span></p>
             <ul class="tl__points">
               <li>Built the My Events platform in Laravel: a restaurant site with dining-table booking, live table availability and reservations by date, time and guest count.</li>
               <li>Designed and built the admin dashboard that still runs with the platform in production.</li>
@@ -267,8 +267,7 @@
       <p class="section__eyebrow">04 — Projects</p>
       <h2 class="section__title">Selected work</h2>
 
-      <!-- Featured -->
-      <article class="feature">
+      <article class="feature spot">
         <div class="feature__body">
           <p class="feature__tag">Featured · My own product</p>
           <h3>GMC PRO — Live Gold Analysis Platform</h3>
@@ -302,56 +301,104 @@
         </div>
       </article>
 
-      <!-- Grid -->
       <div class="cards">
-        <article class="card">
+        <article class="card spot">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>My Events — Nafisol</h3>
           <p>Restaurant website with dining-table booking: live table availability and reservations by date, time and guests, backed by a full admin dashboard.</p>
           <p class="tl__stack"><span>Laravel</span><span>jQuery</span><span>MySQL</span></p>
         </article>
 
-        <article class="card">
+        <article class="card spot">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8z"/><path d="M12 3v4.2M3.4 10.2l5 -.4M20.6 10.2l-5 -.4M6.6 19.4l3.2-5.4M17.4 19.4L14.2 14"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>Soccer Platform</h3>
           <p>Backend for a live sports platform at Alright Tech — matches and teams, live data endpoints, and the admin tooling behind the product.</p>
           <p class="tl__stack"><span>Laravel</span><span>REST API</span><span>Vue.js</span></p>
         </article>
 
-        <article class="card">
+        <article class="card spot">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5v7M3.5 10v4M17.5 8.5v7M20.5 10v4M6.5 12h11"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>Martial App Backend</h3>
           <p>Backend for a production fitness app: training programs, user progress tracking, push notifications and an admin panel.</p>
           <p class="tl__stack"><span>Laravel</span><span>FCM</span><span>MySQL</span></p>
         </article>
 
-        <article class="card">
+        <article class="card spot">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>Better Horizon</h3>
           <p>Multi-service platform with a modular architecture and role-based admin, built and maintained at Alright Tech.</p>
           <p class="tl__stack"><span>Laravel</span><span>Modular</span><span>RBAC</span></p>
         </article>
 
-        <article class="card card--wide">
+        <article class="card card--wide spot">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5-7.5-9.5V6L12 3z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>OVH IRC Infrastructure</h3>
           <p>Three live servers holding around 400 concurrent users. Diagnosed and fixed InspIRCd stability failures, QwebIRC real-IP forwarding and SSL; built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget. Load-tested the stack to 800 concurrent users before sign-off.</p>
           <p class="tl__stack"><span>Linux</span><span>WebSockets</span><span>nginx</span><span>SSL</span><span>InspIRCd</span></p>
         </article>
+      </div>
+    </div>
+  </section>
 
+  <!-- ───────────────────────── Why me ───────────────────────── -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <p class="section__eyebrow">05 — Why me</p>
+      <h2 class="section__title">What you get when you hire me</h2>
+
+      <div class="why">
+        <article class="why__item">
+          <span class="why__num">01</span>
+          <h3>I ship to production, not to staging</h3>
+          <p>Five products I have worked on are live and in daily use. I own deployments, server access and backups — not just the pull request.</p>
+        </article>
+
+        <article class="why__item">
+          <span class="why__num">02</span>
+          <h3>I take the whole slice</h3>
+          <p>Database schema, Eloquent models, REST API, admin panel, then nginx and SSL on the box it runs on. You don't need a second person to finish the job.</p>
+        </article>
+
+        <article class="why__item">
+          <span class="why__num">03</span>
+          <h3>I'm good with things already broken</h3>
+          <p>Stability failures, real-IP forwarding, SSL misconfigurations, load problems at 800 concurrent users. Debugging live systems is normal work for me, not an emergency.</p>
+        </article>
+
+        <article class="why__item">
+          <span class="why__num">04</span>
+          <h3>I run my own product</h3>
+          <p>GMC PRO is mine end to end — built, deployed and kept online. I think about uptime, cost and real users, because with my own product I have no one else to hand it to.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ───────────────────────── Contact ───────────────────────── -->
-  <section class="section" id="contact">
+  <section class="section section--alt" id="contact">
     <div class="wrap">
-      <p class="section__eyebrow">05 — Contact</p>
-      <h2 class="section__title">Let's work together</h2>
-      <p class="contact__lede">
-        I'm open to full-time remote roles, contract work and freelance projects — Laravel backends,
-        APIs, admin panels or getting a shaky server back under control. The fastest way to reach me is email.
-      </p>
+      <div class="cta spot">
+        <p class="section__eyebrow">06 — Contact</p>
+        <h2 class="cta__title">Need a Laravel developer who ships?</h2>
+        <p class="cta__lede">
+          I'm open to full-time remote roles, contract work and freelance projects — Laravel backends,
+          APIs, admin panels, or getting a shaky server back under control.
+          Tell me what you're building and I'll tell you honestly whether I'm the right fit.
+        </p>
+
+        <div class="cta__row">
+          <a class="btn btn--primary btn--lg" href="mailto:muhammadirfan421@gmail.com?subject=Laravel%20role%20%E2%80%94%20let's%20talk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            Email me
+          </a>
+          <a class="btn btn--ghost btn--lg" href="cv/Muhammad-Irfan-CV.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            Download CV
+          </a>
+        </div>
+
+        <p class="cta__note"><span class="dot"></span> Usually replies within a few hours · Remote · Comfortable across time zones</p>
+      </div>
 
       <div class="contact">
         <a class="contact__item contact__item--copy" href="mailto:muhammadirfan421@gmail.com">
@@ -388,6 +435,7 @@
 </footer>
 
 <button class="totop" id="toTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/main.js" defer></script>
 </body>
