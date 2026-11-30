@@ -665,10 +665,15 @@
     '.skill, .tl, .feature, .card, .why__item, .howto li, .cta, .contact__item'
   );
 
-  if (reduceMotion || !('IntersectionObserver' in window)) {
+  function revealAll() {
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-visible'); });
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealAll();
   } else {
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('reveal'); });
+
     var revealer = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry, i) {
         if (!entry.isIntersecting) return;
@@ -676,7 +681,26 @@
         setTimeout(function () { el.classList.add('is-visible'); }, Math.min(i, 5) * 70);
         obs.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, {
+      /* Start well before the element reaches the viewport, so a fast
+         scroll can't outrun the observer and leave a blank section. */
+      rootMargin: '300px 0px 300px 0px',
+      threshold: 0
+    });
+
     Array.prototype.forEach.call(targets, function (el) { revealer.observe(el); });
+
+    /* Belt and braces: anything still hidden after a moment gets shown.
+       Content must never be permanently invisible because of an effect. */
+    var sweep = function () {
+      Array.prototype.forEach.call(targets, function (el) {
+        if (el.classList.contains('is-visible')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight + 300) el.classList.add('is-visible');
+      });
+    };
+    window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('resize', sweep, { passive: true });
+    setTimeout(revealAll, 4000);
   }
 })();
