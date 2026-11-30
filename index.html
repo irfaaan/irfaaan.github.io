@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Irfan — Full-Stack Laravel Developer</title>
 <meta name="description" content="Full-Stack Laravel developer. I build Laravel backends, REST APIs and admin panels, and keep them running on Linux servers. Five products live in production.">
 <meta name="author" content="Muhammad Irfan">
-<meta name="theme-color" content="#0a0e14">
+<meta name="theme-color" content="#070a10">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Muhammad Irfan — Full-Stack Laravel Developer">
@@ -24,8 +24,9 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
 
 <script type="application/ld+json">
 {
@@ -49,6 +50,7 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"><span></span></div>
 
 <header class="nav" id="nav">
@@ -62,8 +64,12 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Work</a>
       <a href="#why">Why me</a>
+      <button class="kbd-hint" id="paletteOpen" type="button" aria-label="Open command palette">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="kbd-hint__keys"><kbd>⌘</kbd><kbd>K</kbd></span>
+      </button>
       <a class="btn btn--sm btn--primary nav__cv" href="#contact">Hire me</a>
     </nav>
 
@@ -77,16 +83,24 @@
 
   <!-- ───────────────────────── Hero ───────────────────────── -->
   <section class="hero" id="top">
-    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora__blob aurora__blob--1"></span>
+      <span class="aurora__blob aurora__blob--2"></span>
+      <span class="aurora__blob aurora__blob--3"></span>
+    </div>
     <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
 
     <div class="wrap hero__inner">
       <p class="hero__status"><span class="dot"></span> Available for remote roles &amp; freelance</p>
 
-      <h1 class="hero__title">Muhammad&nbsp;Irfan</h1>
-      <p class="hero__role">Full-Stack <span class="grad">Laravel</span> Developer</p>
+      <h1 class="hero__title">
+        <span class="hero__line">Muhammad</span>
+        <span class="hero__line hero__line--grad">Irfan</span>
+      </h1>
 
-      <p class="hero__typed" aria-live="off">
+      <p class="hero__role">Full-Stack Laravel Developer</p>
+
+      <p class="hero__typed">
         <span class="hero__prompt">&gt;</span>
         <span id="typed"></span><span class="caret" aria-hidden="true"></span>
       </p>
@@ -95,66 +109,86 @@
       <p class="hero__lede">
         I build Laravel backends and the admin panels that go with them — REST APIs that web and
         mobile clients depend on, real-time features, and the Linux servers it all runs on.
-        Five products of mine are live in production right now.
+        <strong>Five products of mine are live in production right now.</strong>
       </p>
 
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#contact">
+        <a class="btn btn--primary btn--lg magnetic" href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
           Hire me
         </a>
-        <a class="btn btn--ghost" href="cv/Muhammad-Irfan-CV.pdf" download>
+        <a class="btn btn--ghost btn--lg magnetic" href="cv/Muhammad-Irfan-CV.pdf" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
           Download CV
         </a>
-        <a class="btn btn--quiet" href="#projects">See the work →</a>
+        <a class="btn btn--quiet" href="#about">Try my API ↓</a>
       </div>
 
       <ul class="stats" id="stats" aria-label="Key figures">
-        <li><strong data-count="2" data-suffix="+">2+</strong><span>Years in production</span></li>
-        <li><strong data-count="5">5</strong><span>Live products shipped</span></li>
+        <li><strong data-count="5">5</strong><span>Products live in production</span></li>
         <li><strong data-count="800">800</strong><span>Concurrent users load-tested</span></li>
         <li><strong data-count="80" data-suffix="+">80+</strong><span>Analysis tools in GMC PRO</span></li>
+        <li><strong data-count="3">3</strong><span>Linux servers I keep online</span></li>
       </ul>
+
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
-  <!-- ───────────────────────── About ───────────────────────── -->
+  <!-- ───────────────────────── About + API console ───────────────────────── -->
   <section class="section" id="about">
     <div class="wrap">
       <p class="section__eyebrow">01 — About</p>
-      <h2 class="section__title">What I actually do</h2>
+      <h2 class="section__title">I'm a backend developer, so here's a backend</h2>
+      <p class="section__sub">
+        Most of my work lives behind an API where you can't see it. So I exposed a small one —
+        click an endpoint and read the response.
+      </p>
 
       <div class="about">
         <div class="about__text">
           <p>
-            I build <strong>Laravel backends</strong> for products that real people use every day. Most of my
-            work sits on the backend: REST APIs consumed by web and mobile clients, admin panels teams use to
-            run a platform day to day, and deployment on Linux servers I look after myself.
+            I build <strong>Laravel backends</strong> for products real people use every day: REST APIs
+            consumed by web and mobile clients, admin panels teams run a platform with, and deployment on
+            Linux servers I look after myself.
           </p>
           <p>
             I work with Vue.js on the frontend and build real-time features where a project needs them —
-            WebSockets for live dashboards, FCM push notifications for mobile. My production work includes a
-            sports platform, a fitness app backend, a multi-service platform and a restaurant table-booking
-            system.
+            WebSockets for live dashboards, FCM push for mobile. My production work includes a sports
+            platform, a fitness app backend, a multi-service platform and a restaurant table-booking system.
           </p>
           <p>
             Alongside client work I run my own product. <strong>GMC PRO</strong> is a live XAU/USD analysis
             platform with around 80 analysis tools — I designed it, deployed it, and I keep it online. I also
-            manage live OVH infrastructure serving hundreds of concurrent users, where the job is less about
-            adding features and more about keeping things stable under load.
+            manage live OVH infrastructure serving hundreds of concurrent users, where the work is less about
+            adding features and more about staying stable under load.
           </p>
         </div>
 
-        <!-- Terminal -->
-        <div class="term" id="term">
-          <div class="term__bar" aria-hidden="true">
-            <span class="term__dot term__dot--r"></span>
-            <span class="term__dot term__dot--y"></span>
-            <span class="term__dot term__dot--g"></span>
-            <span class="term__title">irfan@portfolio: ~</span>
+        <!-- Interactive API console -->
+        <div class="console" id="console">
+          <div class="console__bar">
+            <span class="console__dots" aria-hidden="true">
+              <i class="d d--r"></i><i class="d d--y"></i><i class="d d--g"></i>
+            </span>
+            <span class="console__host">api.irfaaan.dev</span>
+            <span class="console__live"><span class="dot"></span>live</span>
           </div>
-          <pre class="term__body" id="termBody" aria-label="Summary of skills and live products"></pre>
+
+          <div class="console__routes" role="group" aria-label="API endpoints">
+            <button class="route is-active" data-ep="profile"><span class="verb verb--get">GET</span>/profile</button>
+            <button class="route" data-ep="projects"><span class="verb verb--get">GET</span>/projects</button>
+            <button class="route" data-ep="stack"><span class="verb verb--get">GET</span>/stack</button>
+            <button class="route" data-ep="availability"><span class="verb verb--get">GET</span>/availability</button>
+            <button class="route route--post" data-ep="hire"><span class="verb verb--post">POST</span>/hire</button>
+          </div>
+
+          <div class="console__meta">
+            <span class="status" id="conStatus"><span class="status__dot"></span><span id="conCode">200 OK</span></span>
+            <span class="console__time" id="conTime">— ms</span>
+          </div>
+
+          <pre class="console__out" id="conOut" aria-live="polite" aria-atomic="true"></pre>
         </div>
       </div>
     </div>
@@ -167,7 +201,7 @@
       <h2 class="section__title">Tools I reach for</h2>
 
       <div class="skills">
-        <article class="skill">
+        <article class="skill spot">
           <h3><span class="skill__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17l-4-5 4-5m8 10l4-5-4-5M14 4l-4 16"/></svg></span> Backend</h3>
           <ul class="tags">
             <li>Laravel</li><li>PHP</li><li>Eloquent ORM</li><li>Blade</li>
@@ -175,7 +209,7 @@
           </ul>
         </article>
 
-        <article class="skill">
+        <article class="skill spot">
           <h3><span class="skill__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M9.5 6.5h.01"/></svg></span> Frontend</h3>
           <ul class="tags">
             <li>Vue.js</li><li>Inertia.js</li><li>JavaScript</li>
@@ -183,7 +217,7 @@
           </ul>
         </article>
 
-        <article class="skill">
+        <article class="skill spot">
           <h3><span class="skill__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6M4 11.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span> Data &amp; real-time</h3>
           <ul class="tags">
             <li>MySQL</li><li>PostgreSQL</li><li>Redis</li>
@@ -191,7 +225,7 @@
           </ul>
         </article>
 
-        <article class="skill">
+        <article class="skill spot">
           <h3><span class="skill__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h3M11 16.5h3"/></svg></span> Servers &amp; DevOps</h3>
           <ul class="tags">
             <li>Linux / Ubuntu</li><li>nginx</li><li>Apache</li><li>SSL / Let's Encrypt</li>
@@ -211,10 +245,8 @@
       <ol class="timeline">
         <li class="tl">
           <div class="tl__dot" aria-hidden="true"></div>
-          <div class="tl__body">
-            <div class="tl__head">
-              <h3>Laravel Developer</h3>
-            </div>
+          <div class="tl__body spot">
+            <div class="tl__head"><h3>Laravel Developer</h3></div>
             <p class="tl__org">Alright Tech <span class="chip chip--now">Current role</span></p>
             <ul class="tl__points">
               <li>Build and maintain the backends for three live products: <strong>Soccer</strong> (sports platform), the <strong>Martial App</strong> (fitness) and <strong>Better Horizon</strong> (multi-service).</li>
@@ -228,10 +260,8 @@
 
         <li class="tl">
           <div class="tl__dot" aria-hidden="true"></div>
-          <div class="tl__body">
-            <div class="tl__head">
-              <h3>Server Manager &amp; Backend Engineer</h3>
-            </div>
+          <div class="tl__body spot">
+            <div class="tl__head"><h3>Server Manager &amp; Backend Engineer</h3></div>
             <p class="tl__org">OVH Infrastructure <span class="chip">Contract</span></p>
             <ul class="tl__points">
               <li>Manage <strong>3 live OVH servers</strong> serving around <strong>400 concurrent users</strong>.</li>
@@ -245,10 +275,8 @@
 
         <li class="tl">
           <div class="tl__dot" aria-hidden="true"></div>
-          <div class="tl__body">
-            <div class="tl__head">
-              <h3>Backend Developer</h3>
-            </div>
+          <div class="tl__body spot">
+            <div class="tl__head"><h3>Backend Developer</h3></div>
             <p class="tl__org">Nafisol — My Events <span class="chip chip--past">Previous role</span></p>
             <ul class="tl__points">
               <li>Built the My Events platform in Laravel: a restaurant site with dining-table booking, live table availability and reservations by date, time and guest count.</li>
@@ -261,18 +289,19 @@
     </div>
   </section>
 
-  <!-- ───────────────────────── Projects ───────────────────────── -->
+  <!-- ───────────────────────── Work ───────────────────────── -->
   <section class="section section--alt" id="projects">
     <div class="wrap">
-      <p class="section__eyebrow">04 — Projects</p>
+      <p class="section__eyebrow">04 — Work</p>
       <h2 class="section__title">Selected work</h2>
+      <p class="section__sub">Every card opens a short case study — the problem, what I built, and how it ended up.</p>
 
       <article class="feature spot">
         <div class="feature__body">
           <p class="feature__tag">Featured · My own product</p>
           <h3>GMC PRO — Live Gold Analysis Platform</h3>
           <p>
-            A full-screen XAU/USD analysis platform built on a Python backend running live OANDA market data.
+            A full-screen XAU/USD analysis platform on a Python backend running live OANDA market data.
             Around <strong>80 analysis tools</strong> feed a verdict engine that pulls every separate reading
             into one view — Wick Liquidity zones, Fire Zone and 007 levels, Today Levels, Week Analyze and
             Entry Bell alerts.
@@ -281,7 +310,7 @@
           <p class="tl__stack"><span>Python</span><span>Live market data</span><span>Oracle Cloud</span><span>Linux</span></p>
           <div class="feature__links">
             <a class="btn btn--sm btn--primary" href="https://goldchart.duckdns.org" target="_blank" rel="noopener noreferrer">View live ↗</a>
-            <span class="muted-note">Source is private</span>
+            <button class="btn btn--sm btn--ghost" data-case="gmc">Read the case study</button>
           </div>
         </div>
         <div class="feature__art" aria-hidden="true">
@@ -302,39 +331,44 @@
       </article>
 
       <div class="cards">
-        <article class="card spot">
-          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></span><span class="badge badge--live">Production</span></div>
-          <h3>My Events — Nafisol</h3>
-          <p>Restaurant website with dining-table booking: live table availability and reservations by date, time and guests, backed by a full admin dashboard.</p>
-          <p class="tl__stack"><span>Laravel</span><span>jQuery</span><span>MySQL</span></p>
-        </article>
-
-        <article class="card spot">
-          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8z"/><path d="M12 3v4.2M3.4 10.2l5 -.4M20.6 10.2l-5 -.4M6.6 19.4l3.2-5.4M17.4 19.4L14.2 14"/></svg></span><span class="badge badge--live">Production</span></div>
-          <h3>Soccer Platform</h3>
-          <p>Backend for a live sports platform at Alright Tech — matches and teams, live data endpoints, and the admin tooling behind the product.</p>
-          <p class="tl__stack"><span>Laravel</span><span>REST API</span><span>Vue.js</span></p>
-        </article>
-
-        <article class="card spot">
-          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5v7M3.5 10v4M17.5 8.5v7M20.5 10v4M6.5 12h11"/></svg></span><span class="badge badge--live">Production</span></div>
-          <h3>Martial App Backend</h3>
-          <p>Backend for a production fitness app: training programs, user progress tracking, push notifications and an admin panel.</p>
-          <p class="tl__stack"><span>Laravel</span><span>FCM</span><span>MySQL</span></p>
-        </article>
-
-        <article class="card spot">
-          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="badge badge--live">Production</span></div>
-          <h3>Better Horizon</h3>
-          <p>Multi-service platform with a modular architecture and role-based admin, built and maintained at Alright Tech.</p>
-          <p class="tl__stack"><span>Laravel</span><span>Modular</span><span>RBAC</span></p>
-        </article>
-
-        <article class="card card--wide spot">
+        <article class="card spot" data-case="ovh" tabindex="0" role="button" aria-label="Read the OVH infrastructure case study">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5-7.5-9.5V6L12 3z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>OVH IRC Infrastructure</h3>
-          <p>Three live servers holding around 400 concurrent users. Diagnosed and fixed InspIRCd stability failures, QwebIRC real-IP forwarding and SSL; built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget. Load-tested the stack to 800 concurrent users before sign-off.</p>
-          <p class="tl__stack"><span>Linux</span><span>WebSockets</span><span>nginx</span><span>SSL</span><span>InspIRCd</span></p>
+          <p>Three live servers at ~400 concurrent users. Crashing daemon, wrong client IPs, broken SSL — diagnosed and fixed, then load-tested to 800.</p>
+          <p class="tl__stack"><span>Linux</span><span>WebSockets</span><span>nginx</span><span>SSL</span></p>
+          <span class="card__more">Read case study →</span>
+        </article>
+
+        <article class="card spot" data-case="events" tabindex="0" role="button" aria-label="Read the My Events case study">
+          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></span><span class="badge badge--live">Production</span></div>
+          <h3>My Events — Nafisol</h3>
+          <p>Restaurant table booking with live availability by date, time and guest count, plus the admin dashboard that runs it.</p>
+          <p class="tl__stack"><span>Laravel</span><span>jQuery</span><span>MySQL</span></p>
+          <span class="card__more">Read case study →</span>
+        </article>
+
+        <article class="card spot" data-case="soccer" tabindex="0" role="button" aria-label="Read the Soccer Platform case study">
+          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8z"/><path d="M12 3v4.2M3.4 10.2l5 -.4M20.6 10.2l-5 -.4M6.6 19.4l3.2-5.4M17.4 19.4L14.2 14"/></svg></span><span class="badge badge--live">Production</span></div>
+          <h3>Soccer Platform</h3>
+          <p>Backend for a live sports platform — matches, teams, live data endpoints and the admin tooling behind the product.</p>
+          <p class="tl__stack"><span>Laravel</span><span>REST API</span><span>Vue.js</span></p>
+          <span class="card__more">Read case study →</span>
+        </article>
+
+        <article class="card spot" data-case="martial" tabindex="0" role="button" aria-label="Read the Martial App case study">
+          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5v7M3.5 10v4M17.5 8.5v7M20.5 10v4M6.5 12h11"/></svg></span><span class="badge badge--live">Production</span></div>
+          <h3>Martial App Backend</h3>
+          <p>Fitness app backend: training programs, user progress tracking, push notifications and an admin panel.</p>
+          <p class="tl__stack"><span>Laravel</span><span>FCM</span><span>MySQL</span></p>
+          <span class="card__more">Read case study →</span>
+        </article>
+
+        <article class="card spot" data-case="horizon" tabindex="0" role="button" aria-label="Read the Better Horizon case study">
+          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="badge badge--live">Production</span></div>
+          <h3>Better Horizon</h3>
+          <p>Multi-service platform on a modular architecture with role-based admin, built and maintained at Alright Tech.</p>
+          <p class="tl__stack"><span>Laravel</span><span>Modular</span><span>RBAC</span></p>
+          <span class="card__more">Read case study →</span>
         </article>
       </div>
     </div>
@@ -347,25 +381,25 @@
       <h2 class="section__title">What you get when you hire me</h2>
 
       <div class="why">
-        <article class="why__item">
+        <article class="why__item spot">
           <span class="why__num">01</span>
           <h3>I ship to production, not to staging</h3>
           <p>Five products I have worked on are live and in daily use. I own deployments, server access and backups — not just the pull request.</p>
         </article>
 
-        <article class="why__item">
+        <article class="why__item spot">
           <span class="why__num">02</span>
           <h3>I take the whole slice</h3>
           <p>Database schema, Eloquent models, REST API, admin panel, then nginx and SSL on the box it runs on. You don't need a second person to finish the job.</p>
         </article>
 
-        <article class="why__item">
+        <article class="why__item spot">
           <span class="why__num">03</span>
           <h3>I'm good with things already broken</h3>
           <p>Stability failures, real-IP forwarding, SSL misconfigurations, load problems at 800 concurrent users. Debugging live systems is normal work for me, not an emergency.</p>
         </article>
 
-        <article class="why__item">
+        <article class="why__item spot">
           <span class="why__num">04</span>
           <h3>I run my own product</h3>
           <p>GMC PRO is mine end to end — built, deployed and kept online. I think about uptime, cost and real users, because with my own product I have no one else to hand it to.</p>
@@ -387,11 +421,11 @@
         </p>
 
         <div class="cta__row">
-          <a class="btn btn--primary btn--lg" href="mailto:muhammadirfan421@gmail.com?subject=Laravel%20role%20%E2%80%94%20let's%20talk">
+          <a class="btn btn--primary btn--lg magnetic" href="mailto:muhammadirfan421@gmail.com?subject=Laravel%20role%20%E2%80%94%20let's%20talk">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
             Email me
           </a>
-          <a class="btn btn--ghost btn--lg" href="cv/Muhammad-Irfan-CV.pdf" download>
+          <a class="btn btn--ghost btn--lg magnetic" href="cv/Muhammad-Irfan-CV.pdf" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
             Download CV
           </a>
@@ -404,8 +438,7 @@
         <a class="contact__item contact__item--copy" href="mailto:muhammadirfan421@gmail.com">
           <span class="contact__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
           <span class="contact__meta"><strong>Email</strong><span>muhammadirfan421@gmail.com</span></span>
-          <button class="copy" id="copyEmail" type="button"
-                  data-copy="muhammadirfan421@gmail.com" aria-label="Copy email address">
+          <button class="copy" id="copyEmail" type="button" data-copy="muhammadirfan421@gmail.com" aria-label="Copy email address">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg>
           </button>
         </a>
@@ -436,6 +469,112 @@
 
 <button class="totop" id="toTop" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ───────────────────────── Case studies ───────────────────────── -->
+<div class="cases" id="cases">
+
+  <article data-case-body="gmc">
+    <h3>GMC PRO — Live Gold Analysis Platform</h3>
+    <p class="case__meta"><span>My own product</span><span>Live</span><span>Python · Oracle Cloud</span></p>
+    <h4>The problem</h4>
+    <p>Reading gold properly meant flipping between a dozen indicators and holding the conclusion in your head. By the time you had an answer, the setup had moved. I wanted one screen that said what the market was doing right now.</p>
+    <h4>What I built</h4>
+    <p>A Python backend pulling live XAU/USD data from OANDA, feeding roughly <strong>80 separate analysis tools</strong>. On top of them sits a verdict engine that consolidates every reading into a single call instead of leaving it to the user.</p>
+    <p>The analysis layer includes Wick Liquidity zones, Fire Zone and 007 levels, Today Levels, Week Analyze, and an Entry Bell that fires when conditions line up.</p>
+    <h4>Running it</h4>
+    <p>Deployed on an Oracle Cloud VPS that I provisioned, hardened and maintain. I handle the deploys, the uptime and the failures — there is nobody else on it.</p>
+    <h4>Where it stands</h4>
+    <p>Live and in use. The repository is private, but the platform is open at <a href="https://goldchart.duckdns.org" target="_blank" rel="noopener noreferrer">goldchart.duckdns.org</a>.</p>
+  </article>
+
+  <article data-case-body="ovh">
+    <h3>OVH IRC Infrastructure</h3>
+    <p class="case__meta"><span>Contract</span><span>Live</span><span>Linux · nginx · WebSockets</span></p>
+    <h4>The problem</h4>
+    <p>Three OVH servers carrying around <strong>400 concurrent users</strong>, and all three were unreliable. The InspIRCd daemon kept falling over, QwebIRC was logging every user under the proxy's address instead of their real IP, and SSL was misconfigured on top of it.</p>
+    <h4>What I did</h4>
+    <p>Traced the stability failures to their root cause and fixed them. Corrected real-IP forwarding so moderation could see who was actually connecting, then straightened out the SSL configuration across the stack.</p>
+    <p>Beyond the repairs I built an <strong>AI moderation bot</strong> to handle what the operators were doing by hand, and a <strong>custom WebSocket bridge</strong> so the Mibbit widget could talk to the servers properly.</p>
+    <h4>Proving it</h4>
+    <p>Rather than assume the fixes held, I load-tested the stack to <strong>800 concurrent users</strong> — double the live load — before signing it off.</p>
+    <h4>Where it stands</h4>
+    <p>All three servers are live and under my management.</p>
+  </article>
+
+  <article data-case-body="events">
+    <h3>My Events — Nafisol</h3>
+    <p class="case__meta"><span>Backend Developer</span><span>Live</span><span>Laravel · jQuery · MySQL</span></p>
+    <h4>The problem</h4>
+    <p>A restaurant taking table bookings over the phone, with availability tracked by hand. Double bookings were a matter of time, and nobody could see the night's state at a glance.</p>
+    <h4>What I built</h4>
+    <p>The My Events platform in Laravel: a public restaurant site with <strong>dining-table booking</strong>, showing live table availability and accepting reservations by date, time and guest count — so a guest only ever sees tables that can actually hold them.</p>
+    <p>Behind it, an admin dashboard for the staff to see and manage the full booking picture.</p>
+    <h4>Where it stands</h4>
+    <p>In production, with the dashboard still running alongside the platform.</p>
+  </article>
+
+  <article data-case-body="soccer">
+    <h3>Soccer Platform — Alright Tech</h3>
+    <p class="case__meta"><span>Laravel Developer</span><span>Live</span><span>Laravel · REST API · Vue.js</span></p>
+    <h4>The brief</h4>
+    <p>A sports platform needing a backend that web and mobile clients could both build against, with data that changes while people are watching.</p>
+    <h4>What I built</h4>
+    <p>The backend covering matches and teams, the <strong>live data endpoints</strong> clients poll during a game, and the admin tooling the team uses to run the product.</p>
+    <p>The API is the contract several clients depend on, so the work was as much about predictable responses and clean versioned structure as it was about features.</p>
+    <h4>Where it stands</h4>
+    <p>Live in production and still maintained by me.</p>
+  </article>
+
+  <article data-case-body="martial">
+    <h3>Martial App Backend — Alright Tech</h3>
+    <p class="case__meta"><span>Laravel Developer</span><span>Live</span><span>Laravel · FCM · MySQL</span></p>
+    <h4>The brief</h4>
+    <p>A fitness app where users work through training programs over weeks, which only works if progress is tracked reliably and people are nudged to come back.</p>
+    <h4>What I built</h4>
+    <p>The backend for training programs and <strong>user progress tracking</strong>, the REST API the mobile app runs on, and <strong>FCM push notifications</strong> to bring users back to a session.</p>
+    <p>Plus the admin panel for managing programs and content without a developer in the loop.</p>
+    <h4>Where it stands</h4>
+    <p>Live in production.</p>
+  </article>
+
+  <article data-case-body="horizon">
+    <h3>Better Horizon — Alright Tech</h3>
+    <p class="case__meta"><span>Laravel Developer</span><span>Live</span><span>Laravel · Modular · RBAC</span></p>
+    <h4>The brief</h4>
+    <p>A platform carrying several distinct services at once — the kind of codebase that turns into a tangle if everything shares one namespace.</p>
+    <h4>What I built</h4>
+    <p>A <strong>modular architecture</strong> keeping each service in its own boundary so they can be worked on without breaking each other, with <strong>role-based admin</strong> so each kind of user only reaches what they should.</p>
+    <h4>Where it stands</h4>
+    <p>Live in production and maintained as part of my day-to-day work.</p>
+  </article>
+
+</div>
+
+<!-- Case study modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" data-close aria-label="Close case study">✕</button>
+    <div class="modal__body" id="modalBody"></div>
+    <div class="modal__foot">
+      <a class="btn btn--sm btn--primary" href="mailto:muhammadirfan421@gmail.com?subject=About%20your%20work">Ask me about this</a>
+      <button class="btn btn--sm btn--ghost" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Command palette -->
+<div class="palette" id="palette" hidden>
+  <div class="palette__scrim" data-pclose></div>
+  <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__search">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="paletteInput" type="text" placeholder="Jump to a section, or email me…" autocomplete="off" aria-label="Search commands">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="palette__list" id="paletteList" role="listbox" aria-label="Commands"></ul>
+  </div>
+</div>
 
 <script src="assets/js/main.js" defer></script>
 </body>

@@ -28,13 +28,8 @@
       navToggle.setAttribute('aria-expanded', String(open));
       navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
-
     navLinks.addEventListener('click', function (e) {
       if (e.target.closest('a')) closeMenu();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
     });
   }
 
@@ -46,7 +41,6 @@
     var y = window.scrollY;
     if (nav) nav.classList.toggle('is-stuck', y > 12);
     if (toTop) toTop.classList.toggle('is-shown', y > 500);
-
     if (progressBar) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
@@ -90,39 +84,36 @@
     return ok;
   }
 
+  function copyEmail(text, btn) {
+    function done() {
+      if (btn) {
+        btn.classList.add('is-done');
+        setTimeout(function () { btn.classList.remove('is-done'); }, 1800);
+      }
+      showToast('Email copied — talk soon 👋');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) done(); });
+    } else if (legacyCopy(text)) {
+      done();
+    }
+  }
+
   if (copyBtn) {
     copyBtn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-
-      var text = copyBtn.dataset.copy;
-
-      function done() {
-        copyBtn.classList.add('is-done');
-        copyBtn.setAttribute('aria-label', 'Email address copied');
-        showToast('Email copied — talk soon 👋');
-        setTimeout(function () {
-          copyBtn.classList.remove('is-done');
-          copyBtn.setAttribute('aria-label', 'Copy email address');
-        }, 1800);
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {
-          if (legacyCopy(text)) done();
-        });
-      } else if (legacyCopy(text)) {
-        done();
-      }
+      copyEmail(copyBtn.dataset.copy, copyBtn);
     });
   }
 
   /* ─── Cursor-tracked light ────────────────────────────────── */
 
-  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+  var fancyPointer = !reduceMotion && window.matchMedia('(hover: hover)').matches;
+
+  if (fancyPointer) {
     var hero = document.querySelector('.hero');
     var spotEl = document.getElementById('heroSpot');
-
     if (hero && spotEl) {
       hero.addEventListener('pointermove', function (e) {
         var r = hero.getBoundingClientRect();
@@ -138,9 +129,20 @@
         el.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
     });
+
+    /* Buttons lean towards the cursor */
+    Array.prototype.forEach.call(document.querySelectorAll('.magnetic'), function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = 'translate(' + (dx * 7).toFixed(2) + 'px,' + (dy * 7 - 2).toFixed(2) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
   }
 
-  /* ─── Typed strapline in the hero ─────────────────────────── */
+  /* ─── Typed strapline ─────────────────────────────────────── */
 
   var typedEl = document.getElementById('typed');
   var phrases = [
@@ -155,16 +157,13 @@
       typedEl.textContent = phrases[0];
     } else {
       var pi = 0, ci = 0, deleting = false;
-
       (function tick() {
         var full = phrases[pi];
         ci += deleting ? -1 : 1;
         typedEl.textContent = full.slice(0, ci);
-
         var delay = deleting ? 28 : 52;
         if (!deleting && ci === full.length) { delay = 1900; deleting = true; }
         else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 320; }
-
         setTimeout(tick, delay);
       })();
     }
@@ -175,16 +174,12 @@
   function runCounter(el) {
     var target = parseInt(el.dataset.count, 10);
     var suffix = el.dataset.suffix || '';
-
     if (reduceMotion) { el.textContent = target + suffix; return; }
 
-    var duration = 1300;
-    var start = performance.now();
-
+    var duration = 1300, start = performance.now();
     (function frame(now) {
       var p = Math.min((now - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - p, 3);              // easeOutCubic
-      el.textContent = Math.round(target * eased) + suffix;
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
       if (p < 1) requestAnimationFrame(frame);
     })(start);
   }
@@ -205,64 +200,375 @@
     }
   }
 
-  /* ─── Terminal ────────────────────────────────────────────── */
+  /* ─── Interactive API console ─────────────────────────────── */
 
-  var termBody = document.getElementById('termBody');
+  var ENDPOINTS = {
+    profile: {
+      code: '200 OK',
+      data: {
+        name: 'Muhammad Irfan',
+        role: 'Full-Stack Laravel Developer',
+        based_in: 'Pakistan',
+        works: 'remotely, across time zones',
+        focus: ['Laravel backends', 'REST APIs', 'admin panels', 'Linux deployment'],
+        products_live: 5,
+        open_to_work: true
+      }
+    },
+    projects: {
+      code: '200 OK',
+      data: [
+        { name: 'GMC PRO',          owner: 'me',          status: 'live', stack: ['Python', 'Oracle Cloud'] },
+        { name: 'Soccer Platform',  owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'Vue.js'] },
+        { name: 'Martial App',      owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'FCM'] },
+        { name: 'Better Horizon',   owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'RBAC'] },
+        { name: 'My Events',        owner: 'Nafisol',      status: 'live', stack: ['Laravel', 'MySQL'] }
+      ]
+    },
+    stack: {
+      code: '200 OK',
+      data: {
+        backend:  ['Laravel', 'PHP', 'Eloquent', 'REST APIs', 'Node.js', 'Python'],
+        frontend: ['Vue.js', 'Inertia.js', 'JavaScript', 'jQuery'],
+        data:     ['MySQL', 'PostgreSQL', 'Redis', 'WebSockets', 'FCM'],
+        servers:  ['Linux', 'nginx', 'Apache', 'SSL', 'OVH', 'Oracle Cloud'],
+        years_in_production: 2
+      }
+    },
+    availability: {
+      code: '200 OK',
+      data: {
+        status: 'open',
+        types: ['full-time remote', 'contract', 'freelance'],
+        notice: 'short',
+        timezone: 'PKT (UTC+5)',
+        overlaps_with: ['EU', 'UK', 'Middle East', 'partial US'],
+        usual_reply_time: 'a few hours'
+      }
+    },
+    hire: {
+      code: '201 Created',
+      kind: 'created',
+      data: {
+        message: "Great — that's the right endpoint.",
+        next_step: 'muhammadirfan421@gmail.com',
+        cv: 'https://irfaaan.github.io/cv/Muhammad-Irfan-CV.pdf',
+        promise: 'I reply to every genuine message.'
+      }
+    }
+  };
 
-  var termLines = [
-    { t: '<span class="c-prompt">$</span> <span class="c-cmd">whoami</span>' },
-    { t: 'muhammad irfan — full-stack laravel developer' },
-    { t: '' },
-    { t: '<span class="c-prompt">$</span> <span class="c-cmd">cat stack.txt</span>' },
-    { t: '<span class="c-key">backend </span> laravel · php · rest apis · mysql' },
-    { t: '<span class="c-key">realtime</span> websockets · redis · fcm push' },
-    { t: '<span class="c-key">servers </span> linux · nginx · ssl · deployment' },
-    { t: '' },
-    { t: '<span class="c-prompt">$</span> <span class="c-cmd">status --products</span>' },
-    { t: 'gmc pro .......... <span class="c-gold">live</span>' },
-    { t: 'soccer platform .. <span class="c-ok">live</span>' },
-    { t: 'martial app ...... <span class="c-ok">live</span>' },
-    { t: 'better horizon ... <span class="c-ok">live</span>' },
-    { t: 'my events ........ <span class="c-ok">live</span>' },
-    { t: '' },
-    { t: '<span class="c-prompt">$</span> <span class="c-cmd">echo $AVAILABILITY</span>' },
-    { t: '<span class="c-ok">open</span> — remote roles, contract &amp; freelance' },
-    { t: '' },
-    { t: '<span class="c-prompt">$</span> <span class="c-dim">_</span>' }
-  ];
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+    });
+  }
 
-  function renderTerminal(instant) {
-    if (!termBody) return;
+  /* Pretty-print JSON with syntax colouring */
+  function highlight(value, indent) {
+    var pad = new Array(indent + 1).join('  ');
+    var padIn = pad + '  ';
+    var p = function (t) { return '<span class="j-punct">' + t + '</span>'; };
 
-    if (instant) {
-      termBody.innerHTML = termLines.map(function (l) { return l.t; }).join('\n');
+    if (value === null) return '<span class="j-bool">null</span>';
+    if (typeof value === 'boolean') return '<span class="j-bool">' + value + '</span>';
+    if (typeof value === 'number') return '<span class="j-num">' + value + '</span>';
+    if (typeof value === 'string') return '<span class="j-str">"' + escapeHtml(value) + '"</span>';
+
+    if (Array.isArray(value)) {
+      if (!value.length) return p('[]');
+      var flat = value.every(function (v) { return typeof v !== 'object' || v === null; });
+      if (flat) {
+        return p('[') + value.map(function (v) { return highlight(v, 0); }).join(p(', ')) + p(']');
+      }
+      return p('[') + '\n' + value.map(function (v) {
+        return padIn + highlight(v, indent + 1);
+      }).join(p(',') + '\n') + '\n' + pad + p(']');
+    }
+
+    var keys = Object.keys(value);
+    if (!keys.length) return p('{}');
+    return p('{') + '\n' + keys.map(function (k) {
+      return padIn + '<span class="j-key">"' + k + '"</span>' + p(': ') + highlight(value[k], indent + 1);
+    }).join(p(',') + '\n') + '\n' + pad + p('}');
+  }
+
+  var conOut    = document.getElementById('conOut');
+  var conCode   = document.getElementById('conCode');
+  var conTime   = document.getElementById('conTime');
+  var conStatus = document.getElementById('conStatus');
+  var routes    = document.querySelectorAll('.route');
+  var reqToken  = 0;
+
+  function callEndpoint(name, animate) {
+    if (!conOut) return;
+    var ep = ENDPOINTS[name];
+    if (!ep) return;
+
+    var token = ++reqToken;
+    var body = highlight(ep.data, 0);
+
+    if (!animate) {
+      conStatus.className = 'status' + (ep.kind === 'created' ? ' is-created' : '');
+      conCode.textContent = ep.code;
+      conTime.textContent = '12 ms';
+      conOut.innerHTML = body;
       return;
     }
 
-    var i = 0;
-    (function nextLine() {
-      if (i >= termLines.length) return;
-      termBody.innerHTML = termLines.slice(0, i + 1).map(function (l) { return l.t; }).join('\n')
-        + '<span class="term__caret"></span>';
-      i++;
-      setTimeout(nextLine, termLines[i - 1].t === '' ? 90 : 165);
-    })();
+    /* Pending state, then a short fake round trip */
+    conStatus.className = 'status is-busy';
+    conCode.textContent = 'pending…';
+    conTime.textContent = '— ms';
+    conOut.innerHTML = '<span class="j-punct">awaiting response</span><span class="con-caret"></span>';
+
+    var latency = 180 + Math.floor(Math.random() * 220);
+
+    setTimeout(function () {
+      if (token !== reqToken) return;                 // a newer click won
+      conStatus.className = 'status' + (ep.kind === 'created' ? ' is-created' : '');
+      conCode.textContent = ep.code;
+      conTime.textContent = latency + ' ms';
+
+      if (reduceMotion) { conOut.innerHTML = body; return; }
+
+      /* Reveal the response line by line */
+      var lines = body.split('\n');
+      var i = 0;
+      (function nextLine() {
+        if (token !== reqToken) return;
+        i++;
+        conOut.innerHTML = lines.slice(0, i).join('\n') +
+          (i < lines.length ? '<span class="con-caret"></span>' : '');
+        if (i < lines.length) setTimeout(nextLine, 28);
+      })();
+    }, latency);
   }
 
-  if (termBody) {
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      renderTerminal(true);
+  if (routes.length) {
+    Array.prototype.forEach.call(routes, function (btn) {
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(routes, function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        callEndpoint(btn.dataset.ep, true);
+      });
+    });
+
+    /* First response plays once the console scrolls into view */
+    var booted = false;
+    function bootConsole(animate) {
+      if (booted) return;
+      booted = true;
+      callEndpoint('profile', animate);
+    }
+
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      bootConsole(false);
     } else {
-      var termObs = new IntersectionObserver(function (entries, obs) {
+      var conObs = new IntersectionObserver(function (entries, obs) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          renderTerminal(false);
-          obs.unobserve(entry.target);
+          obs.disconnect();
+          bootConsole(true);
         });
-      }, { threshold: 0.25 });
-      termObs.observe(termBody);
+      }, { threshold: 0.1 });
+      conObs.observe(document.getElementById('console'));
+
+      /* Safety net: a fast scroll can skip past the observer entirely */
+      setTimeout(function () { bootConsole(false); }, 6000);
     }
   }
+
+  /* ─── Overlay helpers ─────────────────────────────────────── */
+
+  var lastFocused = null;
+
+  function lockScroll(on) { document.body.classList.toggle('is-locked', on); }
+
+  function trapFocus(container, e) {
+    var f = container.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ─── Case study modal ────────────────────────────────────── */
+
+  var modal     = document.getElementById('modal');
+  var modalBody = document.getElementById('modalBody');
+  var cases     = document.getElementById('cases');
+
+  function openCase(key) {
+    if (!modal || !cases) return;
+    var src = cases.querySelector('[data-case-body="' + key + '"]');
+    if (!src) return;
+
+    lastFocused = document.activeElement;
+    modalBody.innerHTML = src.innerHTML;
+
+    var h3 = modalBody.querySelector('h3');
+    if (h3) h3.id = 'modalTitle';
+
+    modal.hidden = false;
+    lockScroll(true);
+    modal.querySelector('.modal__close').focus();
+  }
+
+  function closeCase() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    lockScroll(false);
+    if (lastFocused) lastFocused.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-case]'), function (el) {
+    el.addEventListener('click', function () { openCase(el.dataset.case); });
+    el.addEventListener('keydown', function (e) {
+      if (el.tagName === 'BUTTON') return;                 // buttons fire click already
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(el.dataset.case); }
+    });
+  });
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) closeCase();
+    });
+  }
+
+  /* ─── Command palette ─────────────────────────────────────── */
+
+  var palette      = document.getElementById('palette');
+  var paletteInput = document.getElementById('paletteInput');
+  var paletteList  = document.getElementById('paletteList');
+  var paletteOpen  = document.getElementById('paletteOpen');
+
+  var ICONS = {
+    jump:  '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    mail:  '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
+    file:  '<svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5"/></svg>',
+    link:  '<svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l2-2A5 5 0 0012.5 4.5l-1 1"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2A5 5 0 0011.5 19.5l1-1"/></svg>',
+    copy:  '<svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg>'
+  };
+
+  var COMMANDS = [
+    { label: 'About',                 hint: 'section', icon: 'jump', run: function () { go('#about'); } },
+    { label: 'Skills',                hint: 'section', icon: 'jump', run: function () { go('#skills'); } },
+    { label: 'Experience',            hint: 'section', icon: 'jump', run: function () { go('#experience'); } },
+    { label: 'Work & case studies',   hint: 'section', icon: 'jump', run: function () { go('#projects'); } },
+    { label: 'Why hire me',           hint: 'section', icon: 'jump', run: function () { go('#why'); } },
+    { label: 'Contact',               hint: 'section', icon: 'jump', run: function () { go('#contact'); } },
+    { label: 'Email Muhammad Irfan',  hint: 'action',  icon: 'mail', run: function () { location.href = 'mailto:muhammadirfan421@gmail.com'; } },
+    { label: 'Copy email address',    hint: 'action',  icon: 'copy', run: function () { copyEmail('muhammadirfan421@gmail.com', copyBtn); } },
+    { label: 'Download CV (PDF)',     hint: 'action',  icon: 'file', run: function () { location.href = 'cv/Muhammad-Irfan-CV.pdf'; } },
+    { label: 'GMC PRO — view live',   hint: 'link',    icon: 'link', run: function () { window.open('https://goldchart.duckdns.org', '_blank', 'noopener'); } },
+    { label: 'GitHub — irfaaan',      hint: 'link',    icon: 'link', run: function () { window.open('https://github.com/irfaaan', '_blank', 'noopener'); } },
+    { label: 'LinkedIn — irf4n',      hint: 'link',    icon: 'link', run: function () { window.open('https://www.linkedin.com/in/irf4n', '_blank', 'noopener'); } }
+  ];
+
+  function go(hash) {
+    var el = document.querySelector(hash);
+    if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  var filtered = COMMANDS.slice();
+  var selIndex = 0;
+
+  function renderPalette() {
+    if (!filtered.length) {
+      paletteList.innerHTML = '<li class="palette__empty">Nothing matches that.</li>';
+      return;
+    }
+    paletteList.innerHTML = filtered.map(function (c, i) {
+      return '<li role="option" data-i="' + i + '" class="' + (i === selIndex ? 'is-sel' : '') + '">' +
+             ICONS[c.icon] + '<span>' + c.label + '</span><small>' + c.hint + '</small></li>';
+    }).join('');
+  }
+
+  function filterPalette(q) {
+    q = q.trim().toLowerCase();
+    filtered = q
+      ? COMMANDS.filter(function (c) { return (c.label + ' ' + c.hint).toLowerCase().indexOf(q) !== -1; })
+      : COMMANDS.slice();
+    selIndex = 0;
+    renderPalette();
+  }
+
+  function openPalette() {
+    if (!palette) return;
+    lastFocused = document.activeElement;
+    palette.hidden = false;
+    lockScroll(true);
+    paletteInput.value = '';
+    filterPalette('');
+    paletteInput.focus();
+  }
+
+  function closePalette() {
+    if (!palette || palette.hidden) return;
+    palette.hidden = true;
+    lockScroll(false);
+    if (lastFocused) lastFocused.focus();
+  }
+
+  function runSelected() {
+    var cmd = filtered[selIndex];
+    if (!cmd) return;
+    closePalette();
+    setTimeout(cmd.run, 60);
+  }
+
+  if (palette) {
+    if (paletteOpen) paletteOpen.addEventListener('click', openPalette);
+
+    paletteInput.addEventListener('input', function () { filterPalette(paletteInput.value); });
+
+    paletteInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); selIndex = Math.min(selIndex + 1, filtered.length - 1); renderPalette(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); selIndex = Math.max(selIndex - 1, 0); renderPalette(); }
+      else if (e.key === 'Enter') { e.preventDefault(); runSelected(); }
+    });
+
+    paletteList.addEventListener('click', function (e) {
+      var li = e.target.closest('li[data-i]');
+      if (!li) return;
+      selIndex = parseInt(li.dataset.i, 10);
+      runSelected();
+    });
+
+    paletteList.addEventListener('pointermove', function (e) {
+      var li = e.target.closest('li[data-i]');
+      if (!li) return;
+      var i = parseInt(li.dataset.i, 10);
+      if (i !== selIndex) { selIndex = i; renderPalette(); }
+    });
+
+    palette.addEventListener('click', function (e) {
+      if (e.target.closest('[data-pclose]')) closePalette();
+    });
+  }
+
+  /* ─── Global keys ─────────────────────────────────────────── */
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (palette && palette.hidden) openPalette(); else closePalette();
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      if (palette && !palette.hidden) { closePalette(); return; }
+      if (modal && !modal.hidden) { closeCase(); return; }
+      closeMenu();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      if (palette && !palette.hidden) trapFocus(palette, e);
+      else if (modal && !modal.hidden) trapFocus(modal, e);
+    }
+  });
 
   /* ─── Scroll-spy ──────────────────────────────────────────── */
 
@@ -276,29 +582,25 @@
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var link = linkFor[entry.target.id];
-        if (!link) return;
-        if (entry.isIntersecting) {
-          Object.keys(linkFor).forEach(function (k) { linkFor[k].classList.remove('is-active'); });
-          link.classList.add('is-active');
-        }
+        if (!link || !entry.isIntersecting) return;
+        Object.keys(linkFor).forEach(function (k) { linkFor[k].classList.remove('is-active'); });
+        link.classList.add('is-active');
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-
     sections.forEach(function (s) { spy.observe(s); });
   }
 
   /* ─── Reveal on scroll ────────────────────────────────────── */
 
   var targets = document.querySelectorAll(
-    '.section__title, .section__eyebrow, .about__text, .term, .skill, .tl, ' +
-    '.feature, .card, .why__item, .cta, .contact__item'
+    '.section__eyebrow, .section__title, .section__sub, .about__text, .console, ' +
+    '.skill, .tl, .feature, .card, .why__item, .cta, .contact__item'
   );
 
   if (reduceMotion || !('IntersectionObserver' in window)) {
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-visible'); });
   } else {
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('reveal'); });
-
     var revealer = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry, i) {
         if (!entry.isIntersecting) return;
@@ -307,7 +609,6 @@
         obs.unobserve(el);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
     Array.prototype.forEach.call(targets, function (el) { revealer.observe(el); });
   }
 })();
