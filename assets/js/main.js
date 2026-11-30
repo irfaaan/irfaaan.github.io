@@ -214,6 +214,7 @@
         works: 'remotely, across time zones',
         focus: ['Laravel backends', 'REST APIs', 'admin panels', 'Linux deployment'],
         products_live: 5,
+        servers_i_run: { mine: 4, client: 3 },
         open_to_work: true
       }
     },
@@ -238,6 +239,7 @@
         frontend: ['Vue.js', 'Inertia.js', 'JavaScript', 'jQuery'],
         data:     ['MySQL', 'PostgreSQL', 'Redis', 'WebSockets', 'FCM'],
         servers:  ['Linux', 'nginx', 'Apache', 'SSL', 'OVH', 'Oracle Cloud'],
+        self_hosted: '4 VPS of my own + 3 client servers',
         years_in_production: 2
       }
     },
