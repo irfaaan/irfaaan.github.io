@@ -409,6 +409,14 @@ kbd {
 }
 .section__title { font-size: clamp(1.9rem, 4.2vw, 2.8rem); font-weight: 800; margin-bottom: .7rem; }
 .section__sub { max-width: 60ch; color: var(--text-dim); margin-bottom: 1.9rem; }
+
+/* Heading left, the supporting line beside it rather than stacked under it */
+.section__head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+  gap: 2.5rem; align-items: end; margin-bottom: 2rem;
+}
+.section__head .section__title { margin-bottom: 0; }
+.section__head .section__sub { margin-bottom: 0; }
 .section__title + .about,
 .section__title + .skills,
 .section__title + .timeline,
@@ -599,9 +607,17 @@ kbd {
   transition: border-color .2s ease, transform .2s ease;
 }
 .tl__body:hover { border-color: var(--border-hi); transform: translateX(3px); }
-.tl__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; }
-.tl__head h3 { font-size: 1.16rem; }
-.tl__org { color: var(--text-dim); font-weight: 500; margin: .2rem 0 .9rem; font-size: .95rem; }
+
+/* Role/company/stack on the left, what I did on the right — otherwise the
+   bullets leave most of a 1140px card empty. */
+.tl__body { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 1.9rem; }
+.tl__meta { min-width: 0; }
+
+.tl__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
+.tl__head h3 { font-size: 1.14rem; }
+.tl__org { color: var(--text-dim); font-weight: 500; margin: .3rem 0 .85rem; font-size: .93rem; }
+.tl__meta .chip { margin-left: 0; margin-top: .4rem; display: inline-block; }
+.tl__meta .tl__stack { margin-top: .9rem; }
 
 .chip {
   display: inline-block; margin-left: .45rem; padding: .12rem .55rem;
@@ -743,13 +759,23 @@ kbd {
   padding: 2.8rem 2.4rem; margin-bottom: 1.6rem;
   box-shadow: var(--shadow); text-align: center;
 }
-.cta__title { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; margin-bottom: .9rem; }
-.cta__lede { max-width: 58ch; margin: 0 auto 1.8rem; color: var(--text-dim); }
-.cta__row { display: flex; flex-wrap: wrap; gap: .85rem; justify-content: center; }
-.cta__note {
-  display: inline-flex; align-items: center; gap: .55rem; flex-wrap: wrap;
-  justify-content: center; margin: 1.7rem 0 0; font-size: .85rem; color: var(--text-mute);
+/* Pitch on the left, the actions on the right. Centred text in a 1140px
+   card left roughly half of it empty. */
+.cta {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 2.6rem; align-items: center; text-align: left;
 }
+.cta__text { min-width: 0; }
+.cta__title { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; margin-bottom: .8rem; }
+.cta__lede { margin: 0; color: var(--text-dim); }
+.cta__actions { min-width: 0; }
+.cta__row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cta__row .btn { flex: 1 1 auto; }
+.cta__note {
+  display: flex; align-items: flex-start; gap: .55rem;
+  margin: 1.1rem 0 0; font-size: .84rem; color: var(--text-mute); line-height: 1.5;
+}
+.cta__note .dot { margin-top: .45rem; }
 .cta .section__eyebrow { margin-bottom: .6rem; }
 
 /* Cursor-tracked sheen */
@@ -765,12 +791,14 @@ kbd {
 
 /* ───────────────────────── Contact ───────────────────────── */
 
-.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 1rem; }
+/* Four across on desktop — these are short items, so a 2x2 grid left
+   each card half empty. */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 1rem; }
 .contact__item {
   position: relative;
-  display: flex; align-items: center; gap: 1rem;
+  display: grid; gap: .85rem; align-content: start;
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 1.15rem 1.3rem;
+  border-radius: var(--radius); padding: 1.25rem 1.3rem 1.3rem;
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
 }
 .contact__item:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-2); }
@@ -784,7 +812,7 @@ kbd {
 .contact__meta span { font-size: .82rem; color: var(--text-mute); overflow-wrap: anywhere; }
 
 .copy {
-  position: absolute; top: 50%; right: .85rem; transform: translateY(-50%);
+  position: absolute; top: 1.2rem; right: 1rem;
   display: grid; place-items: center; width: 32px; height: 32px;
   border-radius: 8px; cursor: pointer;
   background: var(--surface-2); border: 1px solid var(--border);
@@ -796,7 +824,7 @@ kbd {
 .copy .ico { width: 15px; height: 15px; }
 .copy.is-done { color: var(--accent-2); border-color: var(--accent-2); opacity: 1; }
 @media (hover: none) { .copy { opacity: 1; } }
-.contact__item--copy .contact__meta { padding-right: 2.4rem; }
+.contact__item--copy .contact__ico { margin-right: 2.6rem; }
 
 /* ───────────────────────── Footer / to-top / toast ───────────────────────── */
 
@@ -943,6 +971,10 @@ body.is-locked { overflow: hidden; }
 
 @media (max-width: 1000px) {
   .hero__grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .section__head { grid-template-columns: 1fr; gap: .9rem; align-items: start; }
+  .tl__body { grid-template-columns: 1fr; gap: 1.1rem; }
+  .tl__meta .tl__stack { margin-top: .6rem; }
+  .cta { grid-template-columns: 1fr; gap: 1.8rem; }
   .about { grid-template-columns: 1fr; }
   .console { position: static; }
   .console__out { min-height: 0; }

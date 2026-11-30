@@ -183,12 +183,16 @@
   <!-- ───────────────────────── About + API console ───────────────────────── -->
   <section class="section" id="about">
     <div class="wrap">
-      <p class="section__eyebrow">01 — About</p>
-      <h2 class="section__title">I'm a backend developer, so here's a backend</h2>
-      <p class="section__sub">
-        Most of my work lives behind an API where you can't see it. So I exposed a small one —
-        click an endpoint and read the response.
-      </p>
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">01 — About</p>
+          <h2 class="section__title">I'm a backend developer, so here's a backend</h2>
+        </div>
+        <p class="section__sub">
+          Most of my work lives behind an API where you can't see it. So I exposed a small one —
+          click an endpoint and read the response.
+        </p>
+      </div>
 
       <div class="about">
         <div class="about__text">
@@ -331,43 +335,49 @@
         <li class="tl">
           <div class="tl__dot" aria-hidden="true"></div>
           <div class="tl__body spot">
-            <div class="tl__head"><h3>Laravel Developer</h3></div>
-            <p class="tl__org">Alright Tech <span class="chip chip--now">Current role</span></p>
+            <div class="tl__meta">
+              <div class="tl__head"><h3>Laravel Developer</h3></div>
+              <p class="tl__org">Alright Tech <span class="chip chip--now">Current role</span></p>
+              <p class="tl__stack"><span>Laravel</span><span>REST APIs</span><span>MySQL</span><span>Vue.js</span></p>
+            </div>
             <ul class="tl__points">
               <li>Build and maintain the backends for three live products: <strong>Soccer</strong> (sports platform), the <strong>Martial App</strong> (fitness) and <strong>Better Horizon</strong> (multi-service).</li>
               <li>REST APIs for web and mobile clients, plus the admin panels and real-time features behind them.</li>
               <li>Own production deployments, server access and database backup routines.</li>
               <li>Handle CodeCanyon projects end to end, including their server configuration.</li>
             </ul>
-            <p class="tl__stack"><span>Laravel</span><span>REST APIs</span><span>MySQL</span><span>Vue.js</span></p>
           </div>
         </li>
 
         <li class="tl">
           <div class="tl__dot" aria-hidden="true"></div>
           <div class="tl__body spot">
-            <div class="tl__head"><h3>Server Manager &amp; Backend Engineer</h3></div>
-            <p class="tl__org">OVH Infrastructure <span class="chip">Contract</span></p>
+            <div class="tl__meta">
+              <div class="tl__head"><h3>Server Manager &amp; Backend Engineer</h3></div>
+              <p class="tl__org">OVH Infrastructure <span class="chip">Contract</span></p>
+              <p class="tl__stack"><span>Linux</span><span>nginx</span><span>WebSockets</span><span>SSL</span><span>InspIRCd</span></p>
+            </div>
             <ul class="tl__points">
               <li>Manage <strong>3 live OVH servers</strong> serving around <strong>400 concurrent users</strong>.</li>
               <li>Diagnosed and fixed InspIRCd stability problems, plus QwebIRC real-IP forwarding and SSL issues.</li>
               <li>Built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget.</li>
               <li>Load-tested the stack up to <strong>800 concurrent users</strong> before sign-off.</li>
             </ul>
-            <p class="tl__stack"><span>Linux</span><span>nginx</span><span>WebSockets</span><span>SSL</span><span>InspIRCd</span></p>
           </div>
         </li>
 
         <li class="tl">
           <div class="tl__dot" aria-hidden="true"></div>
           <div class="tl__body spot">
-            <div class="tl__head"><h3>Backend Developer</h3></div>
-            <p class="tl__org">Nafisol — My Events <span class="chip chip--past">Previous role</span></p>
+            <div class="tl__meta">
+              <div class="tl__head"><h3>Backend Developer</h3></div>
+              <p class="tl__org">Nafisol — My Events <span class="chip chip--past">Previous role</span></p>
+              <p class="tl__stack"><span>Laravel</span><span>jQuery</span><span>MySQL</span></p>
+            </div>
             <ul class="tl__points">
               <li>Built the My Events platform in Laravel: a restaurant site with dining-table booking, live table availability and reservations by date, time and guest count.</li>
               <li>Designed and built the admin dashboard that still runs with the platform in production.</li>
             </ul>
-            <p class="tl__stack"><span>Laravel</span><span>jQuery</span><span>MySQL</span></p>
           </div>
         </li>
       </ol>
@@ -377,9 +387,13 @@
   <!-- ───────────────────────── Work ───────────────────────── -->
   <section class="section section--alt" id="projects">
     <div class="wrap">
-      <p class="section__eyebrow">04 — Work</p>
-      <h2 class="section__title">Selected work</h2>
-      <p class="section__sub">Every card opens a short case study — the problem, what I built, and how it ended up.</p>
+      <div class="section__head">
+        <div>
+          <p class="section__eyebrow">04 — Work</p>
+          <h2 class="section__title">Selected work</h2>
+        </div>
+        <p class="section__sub">Every card opens a short case study — the problem, what I built, and how it ended up.</p>
+      </div>
 
       <article class="feature spot">
         <div class="feature__body">
@@ -521,6 +535,7 @@
       </ul>
 
       <div class="cta spot">
+       <div class="cta__text">
         <p class="section__eyebrow">06 — Contact</p>
         <h2 class="cta__title">Need a Laravel developer who ships?</h2>
         <p class="cta__lede">
@@ -528,7 +543,9 @@
           APIs, admin panels, or getting a shaky server back under control.
           Tell me what you're building and I'll tell you honestly whether I'm the right fit.
         </p>
+       </div>
 
+       <div class="cta__actions">
         <div class="cta__row">
           <a class="btn btn--primary btn--lg magnetic" href="mailto:muhammadirfan421@gmail.com?subject=Laravel%20role%20%E2%80%94%20let's%20talk">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
@@ -541,6 +558,7 @@
         </div>
 
         <p class="cta__note"><span class="dot"></span> Usually replies within a few hours · Remote · Comfortable across time zones</p>
+       </div>
       </div>
 
       <div class="contact">
