@@ -243,6 +243,22 @@
         years_in_production: 2
       }
     },
+    infra: {
+      code: '200 OK',
+      hops: [2, 3, 9, 4],
+      store: 'Redis',
+      data: {
+        servers_total: 7,
+        mine: [
+          { runs: ['GMC PRO', 'LeoRadio'], stack: ['Python', 'Icecast', 'nginx'], note: 'gold analysis platform + live audio stream' },
+          { runs: ['channel protection bot'], stack: ['Python', 'systemd'], note: 'keeps IRC channels clear of spam and abuse' },
+          { runs: ['ZNC', 'Eggdrop'], stack: ['Linux'], note: 'IRC bouncer and channel bots' },
+          { runs: ['ZNC', 'Eggdrop'], stack: ['Linux'], note: 'IRC bouncer and channel bots' }
+        ],
+        client: { count: 3, runs: 'InspIRCd + QwebIRC', concurrent_users: 400, load_tested: 800 },
+        i_handle: ['provisioning', 'nginx', 'SSL renewal', 'systemd units', 'backups', 'incident response']
+      }
+    },
     availability: {
       code: '200 OK',
       hops: [2, 3, 6, 2],
