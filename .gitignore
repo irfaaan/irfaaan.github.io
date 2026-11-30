@@ -1,4 +1,2 @@
-node_modules
-package-lock.json
-cv/.cv.build.html
 .DS_Store
+Thumbs.db

@@ -35,14 +35,64 @@
     });
   }
 
-  /* Sticky nav shadow + back-to-top visibility */
+  /* Sticky nav shadow, back-to-top visibility, reading progress */
+  var progressBar = document.querySelector('#progress span');
+
   function onScroll() {
     var y = window.scrollY;
     if (nav) nav.classList.toggle('is-stuck', y > 12);
     if (toTop) toTop.classList.toggle('is-shown', y > 500);
+
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
+
+  /* Copy the email address without leaving the page */
+  var copyBtn = document.getElementById('copyEmail');
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      var text = copyBtn.dataset.copy;
+
+      function done() {
+        copyBtn.classList.add('is-done');
+        copyBtn.setAttribute('aria-label', 'Email address copied');
+        setTimeout(function () {
+          copyBtn.classList.remove('is-done');
+          copyBtn.setAttribute('aria-label', 'Copy email address');
+        }, 1800);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          if (legacyCopy(text)) done();
+        });
+      } else if (legacyCopy(text)) {
+        done();
+      }
+    });
+  }
 
   if (toTop) {
     toTop.addEventListener('click', function () {

@@ -12,9 +12,39 @@
 <meta property="og:title" content="Muhammad Irfan — Full-Stack Laravel Developer">
 <meta property="og:description" content="Laravel backends, REST APIs, admin panels and Linux deployment. 2+ years shipping production software.">
 <meta property="og:url" content="https://irfaaan.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://irfaaan.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muhammad Irfan — Full-Stack Laravel Developer">
+<meta name="twitter:description" content="Laravel backends, REST APIs, admin panels and Linux deployment. 2+ years shipping production software.">
+<meta name="twitter:image" content="https://irfaaan.github.io/assets/img/og-cover.png">
 
 <link rel="canonical" href="https://irfaaan.github.io/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Irfan",
+  "alternateName": "irfaaan",
+  "url": "https://irfaaan.github.io/",
+  "image": "https://irfaaan.github.io/assets/img/og-cover.png",
+  "jobTitle": "Full-Stack Laravel Developer",
+  "email": "mailto:muhammadirfan421@gmail.com",
+  "description": "Full-Stack Laravel developer with 2+ years of production experience building Laravel backends, REST APIs, admin panels and real-time features, and deploying them on Linux servers.",
+  "address": { "@type": "PostalAddress", "addressCountry": "PK" },
+  "sameAs": [
+    "https://github.com/irfaaan",
+    "https://www.linkedin.com/in/irf4n"
+  ],
+  "knowsAbout": [
+    "Laravel", "PHP", "REST API design", "MySQL", "PostgreSQL", "Vue.js",
+    "Node.js", "Python", "WebSockets", "Redis", "Linux", "nginx", "Deployment"
+  ],
+  "worksFor": { "@type": "Organization", "name": "Alright Tech" }
+}
+</script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +54,8 @@
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
 
 <header class="nav" id="nav">
   <div class="wrap nav__inner">
@@ -300,19 +332,13 @@
           <p class="tl__stack"><span>Laravel</span><span>Modular</span><span>RBAC</span></p>
         </article>
 
-        <article class="card">
+        <article class="card card--wide">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5-7.5-9.5V6L12 3z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>OVH IRC Infrastructure</h3>
-          <p>Three live servers at ~400 concurrent users. Fixed InspIRCd stability, QwebIRC real-IP and SSL; added an AI moderation bot and a custom WebSocket bridge. Load-tested to 800.</p>
-          <p class="tl__stack"><span>Linux</span><span>WebSockets</span><span>nginx</span><span>SSL</span></p>
+          <p>Three live servers holding around 400 concurrent users. Diagnosed and fixed InspIRCd stability failures, QwebIRC real-IP forwarding and SSL; built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget. Load-tested the stack to 800 concurrent users before sign-off.</p>
+          <p class="tl__stack"><span>Linux</span><span>WebSockets</span><span>nginx</span><span>SSL</span><span>InspIRCd</span></p>
         </article>
 
-        <article class="card card--muted">
-          <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.6 1.6 0 001.6 1.3h8.1a1.6 1.6 0 001.6-1.25L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg></span><span class="badge">Concept</span></div>
-          <h3>Mall of Karor — Superstore OS</h3>
-          <p>Architecture scope for a 25-module online superstore: customer app, rider app and admin panel, with a REST API specification, database schema and a phased build plan. Build has not started.</p>
-          <p class="tl__stack"><span>Laravel</span><span>Flutter</span><span>MySQL</span></p>
-        </article>
       </div>
     </div>
   </section>
@@ -328,9 +354,13 @@
       </p>
 
       <div class="contact">
-        <a class="contact__item" href="mailto:muhammadirfan421@gmail.com">
+        <a class="contact__item contact__item--copy" href="mailto:muhammadirfan421@gmail.com">
           <span class="contact__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
           <span class="contact__meta"><strong>Email</strong><span>muhammadirfan421@gmail.com</span></span>
+          <button class="copy" id="copyEmail" type="button"
+                  data-copy="muhammadirfan421@gmail.com" aria-label="Copy email address">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg>
+          </button>
         </a>
         <a class="contact__item" href="https://www.linkedin.com/in/irf4n" target="_blank" rel="noopener noreferrer">
           <span class="contact__ico">in</span>
