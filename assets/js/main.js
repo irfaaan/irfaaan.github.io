@@ -662,7 +662,7 @@
 
   var targets = document.querySelectorAll(
     '.section__eyebrow, .section__title, .section__sub, .about__text, .console, ' +
-    '.skill, .tl, .feature, .card, .why__item, .cta, .contact__item'
+    '.skill, .tl, .feature, .card, .why__item, .howto li, .cta, .contact__item'
   );
 
   if (reduceMotion || !('IntersectionObserver' in window)) {

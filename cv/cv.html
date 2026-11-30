@@ -25,8 +25,8 @@
 
   body {
     font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 9.9pt;
-    line-height: 1.45;
+    font-size: 9.5pt;
+    line-height: 1.44;
     color: var(--body);
     -webkit-font-smoothing: antialiased;
   }
@@ -57,17 +57,17 @@
   .contact a { font-weight: 500; }
 
   /* ---------- sections ---------- */
-  section { margin-bottom: 9pt; }
+  section { margin-bottom: 8pt; }
   section.keep { page-break-inside: avoid; }
 
   h2 {
-    font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .11em;
+    font-size: 8.9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .11em;
     color: var(--accent); margin: 0 0 6pt; padding-bottom: 2.5pt;
     border-bottom: .8pt solid var(--line);
   }
 
   /* ---------- entries ---------- */
-  .entry { margin-bottom: 7.5pt; page-break-inside: avoid; }
+  .entry { margin-bottom: 6.8pt; page-break-inside: avoid; }
   .entry:last-child { margin-bottom: 0; }
 
   .entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
@@ -91,6 +91,21 @@
   .stack { font-size: 8.5pt; color: var(--dim); margin-top: 3pt; }
   .stack b { color: var(--body); font-weight: 600; }
 
+  /* ---------- highlights ---------- */
+  .highlights {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 7pt; margin-top: 2pt;
+  }
+  .hl {
+    border: .7pt solid var(--line); border-left: 2pt solid var(--accent);
+    border-radius: 3pt; padding: 5pt 7pt; background: #fbfdff;
+  }
+  .hl b {
+    display: block; font-size: 15pt; font-weight: 800; line-height: 1.05;
+    color: var(--accent); letter-spacing: -.02em;
+  }
+  .hl span { display: block; font-size: 7.8pt; color: var(--dim); line-height: 1.3; margin-top: 1.5pt; }
+
   /* ---------- skills ---------- */
   .skills { display: grid; grid-template-columns: 76pt 1fr; gap: 3.5pt 9pt; font-size: 9.2pt; }
   .skills dt { font-weight: 700; color: var(--ink); }
@@ -98,9 +113,10 @@
 
   /* ---------- two-up footer blocks ---------- */
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
-  .duo p { font-size: 9.2pt; }
-  .duo li { position: relative; padding-left: 9pt; margin-bottom: 2.2pt; font-size: 9.2pt; }
-  .duo li::before {
+  .trio { display: grid; grid-template-columns: .85fr .95fr 1.3fr; gap: 13pt; }
+  .duo p, .trio p { font-size: 9.2pt; }
+  .duo li, .trio li { position: relative; padding-left: 9pt; margin-bottom: 2.2pt; font-size: 9.2pt; }
+  .duo li::before, .trio li::before {
     content: ""; position: absolute; left: 1.5pt; top: 4.6pt;
     width: 2.6pt; height: 2.6pt; border-radius: 50%; background: var(--accent);
   }
@@ -126,17 +142,24 @@
 
 <section class="keep">
   <h2>Profile</h2>
-  <p>
-    Laravel developer with <strong>2+ years of production experience</strong> building and maintaining
-    applications that are live and in daily use. Most of my work is backend: REST APIs consumed by web and
-    mobile clients, admin panels for running a platform day to day, and deployment on Linux servers I manage
-    myself. I also work with Vue.js on the frontend and build real-time features where a project needs them.
-  </p>
   <p style="margin-bottom:0;">
-    Shipped production work includes a sports platform, a fitness app backend, a multi-service platform and a
-    restaurant table-booking system — alongside my own live product, GMC PRO. Comfortable owning a feature
-    from database schema through to the server it runs on, and fixing issues on live infrastructure.
+    Laravel developer with <strong>2+ years of production experience</strong>. I work mainly on the backend —
+    REST APIs consumed by web and mobile clients, admin panels teams run a platform with, and deployment on
+    Linux servers I manage myself — plus Vue.js and real-time features where a project needs them. Shipped
+    work includes a sports platform, a fitness app backend, a multi-service platform and a restaurant
+    table-booking system, alongside my own live product, GMC PRO. I own features from the database schema
+    through to the server they run on, and I fix things on live infrastructure.
   </p>
+</section>
+
+<section class="keep">
+  <h2>Highlights</h2>
+  <div class="highlights">
+    <div class="hl"><b>5</b><span>products live in production</span></div>
+    <div class="hl"><b>800</b><span>concurrent users load-tested</span></div>
+    <div class="hl"><b>80+</b><span>analysis tools in GMC PRO</span></div>
+    <div class="hl"><b>3</b><span>Linux servers I keep online</span></div>
+  </div>
 </section>
 
 <section class="keep">
@@ -164,12 +187,12 @@
       <h3 class="entry__role">Laravel Developer</h3>
       <span class="entry__date">Current role</span>
     </div>
-    <p class="entry__org">Alright Tech <span class="tagpill">Intern → Full-time</span></p>
+    <p class="entry__org">Alright Tech</p>
     <ul class="bullets">
-      <li>Build and maintain the backends for three live products: <strong>Soccer</strong> (sports platform), the <strong>Martial App</strong> (fitness) and <strong>Better Horizon</strong> (multi-service).</li>
-      <li>Develop REST APIs for web and mobile clients, plus the admin panels and real-time features that sit behind them.</li>
-      <li>Own production deployments, server access and database backup routines across these products.</li>
-      <li>Deliver CodeCanyon projects end to end, including their server configuration and setup.</li>
+      <li>Build and maintain the backends for <strong>three live products</strong>: Soccer (sports platform), the Martial App (fitness) and Better Horizon (multi-service) — all in daily use.</li>
+      <li>Design REST APIs that web and mobile clients both consume, so a single contract serves every front end instead of one endpoint per platform.</li>
+      <li>Build the admin panels the team runs the products with, removing the need for a developer to make routine content and user changes.</li>
+      <li>Own production deployments, server access and database backups across all three products, and deliver CodeCanyon projects end to end including their server configuration.</li>
     </ul>
     <p class="stack"><b>Stack:</b> Laravel · REST APIs · MySQL · Vue.js · Linux</p>
   </div>
@@ -181,10 +204,10 @@
     </div>
     <p class="entry__org">OVH Infrastructure <span class="tagpill">Contract</span></p>
     <ul class="bullets">
-      <li>Manage <strong>3 live OVH servers</strong> serving roughly <strong>400 concurrent users</strong>, with responsibility for uptime and incident response.</li>
-      <li>Diagnosed and resolved InspIRCd stability failures, and fixed QwebIRC real-IP forwarding and SSL configuration.</li>
-      <li>Built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget.</li>
-      <li>Load-tested the stack to <strong>800 concurrent users</strong> before sign-off.</li>
+      <li>Manage <strong>3 live OVH servers</strong> carrying roughly <strong>400 concurrent users</strong>, owning uptime and incident response.</li>
+      <li>Traced recurring InspIRCd crashes to their root cause and resolved them, then fixed QwebIRC real-IP forwarding — so moderation could identify real users rather than the proxy — and corrected SSL across the stack.</li>
+      <li>Built an AI moderation bot that replaced manual operator work, plus a custom WebSocket bridge for the Mibbit widget.</li>
+      <li>Load-tested to <strong>800 concurrent users</strong> — double the live load — before sign-off, rather than assuming the fixes held.</li>
     </ul>
     <p class="stack"><b>Stack:</b> Linux · nginx · WebSockets · SSL · InspIRCd · Node.js</p>
   </div>
@@ -233,44 +256,30 @@
     </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry__head">
-      <h3 class="entry__role">OVH IRC Infrastructure</h3>
-      <span class="entry__date">Live</span>
-    </div>
-    <ul class="bullets">
-      <li>Three live servers at roughly 400 concurrent users: InspIRCd stability fixes, QwebIRC real-IP and SSL resolution, an AI moderation bot and a custom WebSocket bridge for the Mibbit widget. Load-tested to 800 concurrent users.</li>
-    </ul>
-    <p class="stack"><b>Stack:</b> Linux · nginx · WebSockets · SSL</p>
-  </div>
 
 </section>
 
-<section>
-  <h2>Education &amp; Certifications</h2>
-  <div class="duo">
+<section class="keep">
+  <h2>Education, Certifications &amp; Availability</h2>
+  <div class="trio">
     <div>
       <h3 class="entry__role" style="font-size:9.8pt;">Education</h3>
-      <p style="margin-top:2pt;">ICS — Intermediate in Computer Science</p>
+      <p style="margin:2pt 0 0;">ICS — Intermediate in Computer Science</p>
     </div>
     <div>
       <h3 class="entry__role" style="font-size:9.8pt;">Certifications</h3>
       <ul style="margin-top:2pt;">
-        <li>Online certificates — Google, GreatLearning, Eduonix</li>
-        <li>Eduonix — White Hat Hacker / Penetration Tester</li>
+        <li>Google, GreatLearning, Eduonix</li>
       </ul>
     </div>
+    <div>
+      <h3 class="entry__role" style="font-size:9.8pt;">Availability</h3>
+      <p style="margin:2pt 0 0;">
+        Working remotely from Pakistan. Open to <strong>full-time remote roles, contract work and
+        freelance projects</strong> in Laravel and full-stack web development.
+      </p>
+    </div>
   </div>
-</section>
-
-<section>
-  <h2>Availability</h2>
-  <p style="margin:0;">
-    Based in Pakistan and working remotely. Available for <strong>full-time remote roles, contract work and
-    freelance projects</strong> in Laravel and full-stack web development. Portfolio at
-    <a href="https://irfaaan.github.io">irfaaan.github.io</a>, code at
-    <a href="https://github.com/irfaaan">github.com/irfaaan</a>.
-  </p>
 </section>
 
 </body>

@@ -505,6 +505,11 @@ kbd {
 }
 .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
+.skill__ctx {
+  font-size: .87rem; color: var(--text-mute); line-height: 1.55;
+  margin: -.5rem 0 1rem;
+}
+
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
 .tags li {
   font-family: var(--ff-mono); font-size: .78rem;
@@ -648,6 +653,27 @@ kbd {
 }
 .why__item h3 { font-size: 1.08rem; margin-bottom: .6rem; padding-right: 2rem; }
 .why__item p { color: var(--text-dim); font-size: .94rem; margin: 0; }
+
+/* ───────────────────────── How I work ───────────────────────── */
+
+.howto {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1px; margin-bottom: 1.6rem;
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.howto li {
+  background: var(--surface); padding: 1.4rem 1.35rem;
+  display: grid; gap: .3rem; align-content: start;
+}
+.howto__ico {
+  display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: .45rem;
+  border-radius: 9px; background: var(--surface-2);
+  border: 1px solid var(--border); color: var(--accent);
+}
+.howto__ico .ico { width: 16px; height: 16px; }
+.howto strong { font-size: .95rem; }
+.howto li > span:last-child { font-size: .86rem; color: var(--text-mute); line-height: 1.55; }
 
 /* ───────────────────────── Closing CTA ───────────────────────── */
 
