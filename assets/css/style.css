@@ -721,6 +721,25 @@ kbd {
 }
 .card:hover .card__more, .card:focus-visible .card__more { opacity: 1; transform: translateX(3px); }
 
+/* A card that has a live link as well as a case study */
+.card__links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .7rem;
+  margin: .85rem 0 0;
+}
+.card__links .card__more { margin-top: 0; }
+.card__live {
+  font-size: .8rem; font-weight: 600; color: var(--accent-2);
+  padding: .3rem .7rem; border-radius: 100px;
+  background: rgba(56, 217, 169, .1);
+  border: 1px solid rgba(56, 217, 169, .3);
+  transition: background .18s ease, border-color .18s ease;
+}
+.card__live:hover { background: rgba(56, 217, 169, .18); border-color: var(--accent-2); }
+
+/* the radio link sitting in the hero panel's infra line */
+.shipped__infra a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+.shipped__infra a:hover { color: var(--text); }
+
 .badge {
   font-family: var(--ff-mono); font-size: .68rem; letter-spacing: .06em;
   text-transform: uppercase; padding: .22rem .6rem; border-radius: 100px;

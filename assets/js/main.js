@@ -509,9 +509,14 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-case]'), function (el) {
-    el.addEventListener('click', function () { openCase(el.dataset.case); });
+    el.addEventListener('click', function (e) {
+      // a real link inside the card wins — don't hijack it with the modal
+      if (e.target.closest('a[href]')) return;
+      openCase(el.dataset.case);
+    });
     el.addEventListener('keydown', function (e) {
       if (el.tagName === 'BUTTON') return;                 // buttons fire click already
+      if (e.target.closest('a[href]')) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(el.dataset.case); }
     });
   });
@@ -548,6 +553,7 @@
     { label: 'Copy email address',    hint: 'action',  icon: 'copy', run: function () { copyEmail('muhammadirfan421@gmail.com', copyBtn); } },
     { label: 'Download CV (PDF)',     hint: 'action',  icon: 'file', run: function () { location.href = 'cv/Muhammad-Irfan-CV.pdf'; } },
     { label: 'GMC PRO — view live',   hint: 'link',    icon: 'link', run: function () { window.open('https://goldchart.duckdns.org', '_blank', 'noopener'); } },
+    { label: 'LeoRadio — hear it live', hint: 'link',  icon: 'link', run: function () { window.open('https://leoradio.duckdns.org', '_blank', 'noopener'); } },
     { label: 'GitHub — irfaaan',      hint: 'link',    icon: 'link', run: function () { window.open('https://github.com/irfaaan', '_blank', 'noopener'); } },
     { label: 'LinkedIn — irf4n',      hint: 'link',    icon: 'link', run: function () { window.open('https://www.linkedin.com/in/irf4n', '_blank', 'noopener'); } }
   ];
