@@ -267,6 +267,7 @@
         status: 'open',
         looking_for: 'full-time',
         work_mode: ['on-site', 'remote'],
+        relocation: 'open',
         role: 'Laravel / backend developer',
         notice: 'short',
         timezone: 'PKT (UTC+5)',
