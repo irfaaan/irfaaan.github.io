@@ -142,6 +142,192 @@
     });
   }
 
+  /* ─── Hero dot field ──────────────────────────────────────────
+     A grid of dots that scatter from the cursor and spring back.
+     The loop only runs while something is actually moving, so an
+     untouched hero costs nothing.                                  */
+
+  (function heroDots() {
+    var canvas = document.getElementById('heroDots');
+    var heroEl = document.querySelector('.hero');
+    if (!canvas || !heroEl || reduceMotion) return;
+    // Gate on width, not on (hover:hover)/(pointer:fine) — those report
+    // false in environments that do have a mouse, which silently kills it.
+    if (window.innerWidth < 900) return;
+
+    var ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    var GAP    = 30;    // spacing between dots
+    var R      = 1.45;  // dot radius
+    var REACH  = 155;   // how far the cursor pushes
+    var PUSH   = 2.3;   // strength of the push
+    var SPRING = 0.055; // pull back home
+    var DAMP   = 0.86;  // velocity decay
+
+    var dots = [], W = 0, H = 0, dpr = 1;
+    var mx = -9999, my = -9999;
+    var running = false, idleFrames = 0;
+
+    // soft falloff so the field fades out at the hero edges
+    function edgeFade(x, y) {
+      var ex = (x - W / 2) / (W * 0.52);
+      var ey = (y - H * 0.42) / (H * 0.60);
+      var d = Math.sqrt(ex * ex + ey * ey);
+      return d >= 1 ? 0 : Math.pow(1 - d, 1.5);
+    }
+
+    function build() {
+      var r = heroEl.getBoundingClientRect();
+      W = Math.round(r.width); H = Math.round(r.height);
+      if (!W || !H) return false;
+
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+
+      dots = [];
+      var ox = (W % GAP) / 2, oy = (H % GAP) / 2;
+      for (var y = oy; y <= H; y += GAP) {
+        for (var x = ox; x <= W; x += GAP) {
+          var f = edgeFade(x, y);
+          if (f <= 0.02) continue;
+          dots.push({ hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, f: f });
+        }
+      }
+      return dots.length > 0;
+    }
+
+    function paint() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < dots.length; i++) {
+        var p = dots[i];
+        var dx = p.x - mx, dy = p.y - my;
+        var near = 0;
+        if (dx > -REACH && dx < REACH && dy > -REACH && dy < REACH) {
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < REACH) near = 1 - d / REACH;
+        }
+
+        // base dots stay quiet; the ones near the cursor pick up the brand colours
+        var a = p.f * (0.26 + near * 0.9);
+        if (near > 0.01) {
+          var t = near;
+          var cr = Math.round(77 + (56 - 77) * t);
+          var cg = Math.round(159 + (217 - 159) * t);
+          var cb = Math.round(255 + (169 - 255) * t);
+          ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + a.toFixed(3) + ')';
+        } else {
+          ctx.fillStyle = 'rgba(150,170,200,' + a.toFixed(3) + ')';
+        }
+
+        var rad = R + near * 1.9;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+
+    function physics() {
+      var moving = false;
+      for (var i = 0; i < dots.length; i++) {
+        var p = dots[i];
+        var dx = p.x - mx, dy = p.y - my;
+
+        if (dx > -REACH && dx < REACH && dy > -REACH && dy < REACH) {
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < REACH && d > 0.01) {
+            var f = (1 - d / REACH) * PUSH;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        }
+
+        if (p.vx || p.vy || p.x !== p.hx || p.y !== p.hy) {
+          p.vx += (p.hx - p.x) * SPRING;
+          p.vy += (p.hy - p.y) * SPRING;
+          p.vx *= DAMP; p.vy *= DAMP;
+          p.x += p.vx; p.y += p.vy;
+
+          if (Math.abs(p.vx) + Math.abs(p.vy) < 0.01 &&
+              Math.abs(p.hx - p.x) + Math.abs(p.hy - p.y) < 0.05) {
+            p.x = p.hx; p.y = p.hy; p.vx = p.vy = 0;
+          } else {
+            moving = true;
+          }
+        }
+      }
+      return moving;
+    }
+
+    function frame() {
+      if (document.hidden) { running = false; return; }
+      var moving = physics();
+      paint();
+      // keep ticking briefly after things settle, so the cursor glow stays live
+      idleFrames = moving ? 0 : idleFrames + 1;
+      if (idleFrames > 40) { running = false; return; }
+      requestAnimationFrame(frame);
+    }
+
+    function wake() {
+      idleFrames = 0;
+      if (!running && !document.hidden) { running = true; requestAnimationFrame(frame); }
+    }
+
+    function start() {
+      if (!build()) return;
+      heroEl.classList.add('has-dots');
+      paint();
+    }
+
+    heroEl.addEventListener('pointermove', function (e) {
+      var r = heroEl.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      wake();
+    }, { passive: true });
+
+    heroEl.addEventListener('pointerleave', function () {
+      mx = my = -9999; wake();
+    });
+
+    // click sends a shockwave out from the pointer
+    heroEl.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || e.target.closest('a,button')) return;
+      var r = heroEl.getBoundingClientRect();
+      var qx = e.clientX - r.left, qy = e.clientY - r.top;
+      for (var i = 0; i < dots.length; i++) {
+        var p = dots[i];
+        var dx = p.x - qx, dy = p.y - qy;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (d > 420) continue;
+        var f = (1 - d / 420) * 17;
+        p.vx += (dx / d) * f; p.vy += (dy / d) * f;
+      }
+      wake();
+    });
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (build()) paint(); }, 160);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && (mx > -9999)) wake();
+    });
+
+    // Build after the browser has painted. Doing it inline cost ~150ms of FCP,
+    // and the field fades in anyway, so nobody sees the difference.
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(start, { timeout: 1500 });
+    } else {
+      requestAnimationFrame(function () { requestAnimationFrame(start); });
+    }
+  })();
+
   /* ─── Typed strapline ─────────────────────────────────────── */
 
   var typedEl = document.getElementById('typed');
