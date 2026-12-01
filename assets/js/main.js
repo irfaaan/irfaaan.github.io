@@ -211,7 +211,7 @@
         name: 'Muhammad Irfan',
         role: 'Full-Stack Laravel Developer',
         based_in: 'Pakistan',
-        works: 'on-site, full-time',
+        works: 'on-site or remote, full-time',
         focus: ['Laravel backends', 'REST APIs', 'admin panels', 'Linux deployment'],
         products_live: 5,
         servers_i_run: { mine: 4, client: 3 },
@@ -265,10 +265,13 @@
       store: 'Redis',
       data: {
         status: 'open',
-        looking_for: 'full-time, on-site',
+        looking_for: 'full-time',
+        work_mode: ['on-site', 'remote'],
         role: 'Laravel / backend developer',
         notice: 'short',
-        interview: 'happy to come in',
+        timezone: 'PKT (UTC+5)',
+        overlaps_with: ['EU', 'UK', 'Middle East'],
+        interview: 'in person or online',
         usual_reply_time: 'a few hours'
       }
     },

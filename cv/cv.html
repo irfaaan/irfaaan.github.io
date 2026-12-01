@@ -5,18 +5,23 @@
 <title>Muhammad Irfan — Full-Stack Laravel Developer — CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
   /* ---------- page ---------- */
   @page { size: A4; margin: 13mm 14mm; }
 
   :root {
-    --ink:    #14191f;
+    /* same hues as irfaaan.github.io, darkened for print legibility */
+    --ink:    #0d1320;
     --body:   #333d49;
     --dim:    #5d6b7a;
-    --line:   #d9e0e8;
-    --accent: #1f5fa8;
-    --accent-soft: #eef4fb;
+    --line:   #dde4ec;
+    --accent: #2563c9;   /* site blue  #4d9fff */
+    --teal:   #0d8f6c;   /* site teal  #38d9a9 */
+    --violet: #6d4bd8;   /* site violet #a78bfa */
+    --accent-soft: #eff5fe;
+    --teal-soft:  #ecfaf5;
+    --ff-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -36,7 +41,18 @@
   a  { color: var(--accent); text-decoration: none; }
 
   /* ---------- header ---------- */
-  header { border-bottom: 2.2pt solid var(--accent); padding-bottom: 8pt; margin-bottom: 11pt; }
+  header {
+    position: relative; padding-bottom: 8pt; margin-bottom: 11pt;
+    border-bottom: 2.4pt solid var(--accent);
+    border-image: linear-gradient(90deg, var(--accent), var(--teal) 55%, var(--violet)) 1;
+  }
+  .brandrow { display: flex; align-items: flex-start; gap: 9pt; }
+  .mark {
+    flex: none; width: 27pt; height: 27pt; border-radius: 7pt; margin-top: 2pt;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    color: #fff; font-size: 11pt; font-weight: 800; letter-spacing: .02em;
+  }
 
   .name {
     font-size: 25pt; font-weight: 800; letter-spacing: -.025em;
@@ -61,7 +77,8 @@
   section.keep { page-break-inside: avoid; }
 
   h2 {
-    font-size: 8.9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .11em;
+    font-family: var(--ff-mono);
+    font-size: 8.2pt; font-weight: 600; text-transform: uppercase; letter-spacing: .14em;
     color: var(--accent); margin: 0 0 6pt; padding-bottom: 2.5pt;
     border-bottom: .8pt solid var(--line);
   }
@@ -72,24 +89,28 @@
 
   .entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .entry__role { font-size: 10.6pt; font-weight: 700; color: var(--ink); margin: 0; letter-spacing: -.01em; }
-  .entry__date { font-size: 8.6pt; font-weight: 600; color: var(--dim); white-space: nowrap; }
+  .entry__date {
+    font-family: var(--ff-mono); font-size: 7.8pt; font-weight: 500;
+    color: var(--dim); white-space: nowrap; letter-spacing: .02em;
+  }
   .entry__org  { font-size: 9.4pt; font-weight: 600; color: var(--accent); margin: .5pt 0 3.5pt; }
   .entry__org .tagpill {
-    display: inline-block; margin-left: 4pt; padding: .5pt 4.5pt;
-    font-size: 7.4pt; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-soft);
-    border: .6pt solid #cfe0f2; border-radius: 7pt; vertical-align: 1pt;
+    display: inline-block; margin-left: 4pt; padding: .8pt 5pt;
+    font-family: var(--ff-mono);
+    font-size: 7pt; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--teal); background: var(--teal-soft);
+    border: .6pt solid #bfe8da; border-radius: 7pt; vertical-align: 1pt;
   }
 
   .bullets li { position: relative; padding-left: 9pt; margin-bottom: 2.4pt; }
   .bullets li::before {
     content: ""; position: absolute; left: 1.5pt; top: 4.8pt;
-    width: 2.6pt; height: 2.6pt; border-radius: 50%; background: var(--accent);
+    width: 2.6pt; height: 2.6pt; border-radius: 50%; background: var(--teal);
   }
   strong { color: var(--ink); font-weight: 600; }
 
-  .stack { font-size: 8.5pt; color: var(--dim); margin-top: 3pt; }
-  .stack b { color: var(--body); font-weight: 600; }
+  .stack { font-family: var(--ff-mono); font-size: 7.9pt; color: var(--dim); margin-top: 3.5pt; }
+  .stack b { font-family: "Inter", sans-serif; color: var(--body); font-weight: 600; }
 
   /* ---------- highlights ---------- */
   .highlights {
@@ -97,14 +118,14 @@
     gap: 7pt; margin-top: 2pt;
   }
   .hl {
-    border: .7pt solid var(--line); border-left: 2pt solid var(--accent);
-    border-radius: 3pt; padding: 5pt 7pt; background: #fbfdff;
+    border: .7pt solid var(--line); border-top: 2pt solid var(--accent);
+    border-radius: 0 0 3pt 3pt; padding: 5pt 7pt; background: #fcfdff;
   }
   .hl b {
-    display: block; font-size: 15pt; font-weight: 800; line-height: 1.05;
-    color: var(--accent); letter-spacing: -.02em;
+    display: block; font-size: 16pt; font-weight: 800; line-height: 1.05;
+    color: var(--accent); letter-spacing: -.03em; font-variant-numeric: tabular-nums;
   }
-  .hl span { display: block; font-size: 7.8pt; color: var(--dim); line-height: 1.3; margin-top: 1.5pt; }
+  .hl span { display: block; font-size: 7.6pt; color: var(--dim); line-height: 1.3; margin-top: 1.5pt; }
 
   /* ---------- skills ---------- */
   .skills { display: grid; grid-template-columns: 76pt 1fr; gap: 3.5pt 9pt; font-size: 9.2pt; }
@@ -127,6 +148,9 @@
 <body>
 
 <header>
+ <div class="brandrow">
+  <span class="mark">MI</span>
+  <div>
   <h1 class="name">Muhammad Irfan</h1>
   <p class="title">Full-Stack Laravel Developer</p>
   <p class="tagline">I build Laravel backends, the REST APIs clients run on, and the admin panels teams use every day.</p>
@@ -137,7 +161,10 @@
     <span><a href="https://github.com/irfaaan">github.com/irfaaan</a></span>
     <span><a href="https://irfaaan.github.io">irfaaan.github.io</a></span>
     <span>Pakistan</span>
+    <span>On-site or remote</span>
   </div>
+  </div>
+ </div>
 </header>
 
 <section class="keep">
@@ -289,8 +316,9 @@
     <div>
       <h3 class="entry__role" style="font-size:9.8pt;">Availability</h3>
       <p style="margin:2pt 0 0;">
-        Available for a <strong>full-time, on-site role</strong> in Laravel and full-stack web
-        development. Short notice period.
+        Available for a <strong>full-time role, on-site or remote</strong>, in Laravel and full-stack web
+        development. Short notice. Based in Pakistan — PKT (UTC+5), a full working overlap with the EU, UK
+        and Middle East.
       </p>
     </div>
   </div>
