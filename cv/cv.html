@@ -200,7 +200,7 @@
     <dd>Vue.js, Inertia.js, JavaScript, jQuery, HTML5, CSS3, Bootstrap</dd>
 
     <dt>Data &amp; real-time</dt>
-    <dd>MySQL, PostgreSQL, Redis, WebSockets, FCM push notifications, queues</dd>
+    <dd>MySQL, PostgreSQL, Redis, WebSockets, queues</dd>
 
     <dt>Servers &amp; tools</dt>
     <dd>Linux / Ubuntu, nginx, Apache, SSL, OVH, Oracle Cloud, systemd, backups, deployment, Git / GitHub</dd>
@@ -232,10 +232,10 @@
     </div>
     <p class="entry__org">OVH Infrastructure <span class="tagpill">Contract</span></p>
     <ul class="bullets">
-      <li>Manage <strong>3 live OVH servers</strong> carrying roughly <strong>400 concurrent users</strong>, owning uptime and incident response. First ran these servers in 2018–19, brought back in 2024.</li>
-      <li>When <strong>Mibbit shut down its hosted webchat in August 2024</strong>, the network lost browser access overnight. Built a <strong>custom WebSocket bridge</strong> to replace it and keep every web user connected.</li>
-      <li>Traced recurring InspIRCd crashes to root cause and resolved them; fixed QwebIRC real-IP forwarding so moderation could identify real users rather than the proxy, and corrected SSL across the stack.</li>
-      <li>Built an <strong>AI moderation bot</strong> replacing round-the-clock manual work, then load-tested to <strong>800 concurrent users</strong> — double the live load — before sign-off.</li>
+      <li>Run <strong>3 live chat servers</strong> used by around <strong>400 people at a time</strong> — uptime, security and fixing faults. First ran them in 2018–19, brought back in 2024.</li>
+      <li>In August 2024 the outside service that let people chat from a web browser (Mibbit) closed down, cutting off every browser user. I <strong>built a replacement</strong>, and they kept working.</li>
+      <li>Stopped the chat server crashing, and fixed a fault that made every visitor appear under the same address so moderators could not tell them apart. Corrected the site's SSL certificates throughout.</li>
+      <li>Built a <strong>bot that blocks spam and abuse automatically</strong>, replacing moderation people were doing by hand around the clock. Load-tested the servers to <strong>800 users at once</strong> — double the live load — before sign-off.</li>
     </ul>
     <p class="stack"><b>Stack:</b> Linux · nginx · WebSockets · SSL · InspIRCd · Node.js</p>
   </div>
@@ -277,12 +277,12 @@
       <span class="entry__date">My own fleet · Live</span>
     </div>
     <ul class="bullets">
-      <li>Provision, harden and maintain <strong>four VPS of my own</strong> alongside the three client servers — nginx, SSL renewal, systemd units, backups and incident response.</li>
-      <li>One box runs <strong>GMC PRO</strong> plus <strong>LeoRadio</strong>, an Icecast audio streaming server behind nginx and SSL (leoradio.duckdns.org).</li>
-      <li>Another runs a <strong>Python bot that keeps IRC channels clear of spam and abuse</strong>, replacing round-the-clock manual moderation.</li>
-      <li>The remaining two run <strong>ZNC</strong> bouncers and <strong>Eggdrop</strong> bots — long-lived daemons where uptime and clean restarts are the whole job.</li>
+      <li>Set up, secure and maintain <strong>four servers of my own</strong> alongside the three client ones — web server config, SSL certificates, backups and fixing faults.</li>
+      <li>One runs <strong>GMC PRO</strong> and <strong>LeoRadio</strong>, an internet radio station streaming live audio (leoradio.duckdns.org).</li>
+      <li>On my own chat server I <strong>wrote custom server modules</strong> and load-tested it with <strong>over 5,000 users connected at once</strong>.</li>
+      <li>The rest run always-on chat relays and automation bots — long-running services where the real work is staying up and restarting cleanly.</li>
     </ul>
-    <p class="stack"><b>Stack:</b> Linux · nginx · SSL · Icecast · Python · systemd · ZNC</p>
+    <p class="stack"><b>Stack:</b> Linux · nginx · SSL · Icecast · Python · InspIRCd modules · ZNC · systemd</p>
   </div>
 
   <div class="entry">
@@ -292,7 +292,7 @@
     </div>
     <ul class="bullets">
       <li><strong>Soccer Platform</strong> — backend for a live sports platform: matches and teams, live data endpoints and the admin tooling behind the product. <em>Laravel · REST API · Vue.js</em></li>
-      <li><strong>Martial App</strong> — fitness app backend with training programs, user progress tracking, push notifications and an admin panel. <em>Laravel · FCM · MySQL</em></li>
+      <li><strong>Martial App</strong> — fitness app backend with training programs, user progress tracking and an admin panel. <em>Laravel · REST API · MySQL</em></li>
       <li><strong>Better Horizon</strong> — multi-service platform built on a modular architecture with role-based admin. <em>Laravel · MySQL</em></li>
       <li><strong>My Events (Nafisol)</strong> — restaurant site with dining-table booking: live availability and reservations by date, time and guest count, plus a full admin dashboard. <em>Laravel · jQuery · MySQL</em></li>
     </ul>

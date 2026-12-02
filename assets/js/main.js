@@ -411,7 +411,7 @@
       data: [
         { name: 'GMC PRO',          owner: 'me',          status: 'live', stack: ['Python', 'Oracle Cloud'] },
         { name: 'Soccer Platform',  owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'Vue.js'] },
-        { name: 'Martial App',      owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'FCM'] },
+        { name: 'Martial App',      owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'MySQL'] },
         { name: 'Better Horizon',   owner: 'Alright Tech', status: 'live', stack: ['Laravel', 'RBAC'] },
         { name: 'My Events',        owner: 'Nafisol',      status: 'live', stack: ['Laravel', 'MySQL'] }
       ]
@@ -423,7 +423,7 @@
       data: {
         backend:  ['Laravel', 'PHP', 'Eloquent', 'REST APIs', 'Node.js', 'Python'],
         frontend: ['Vue.js', 'Inertia.js', 'JavaScript', 'jQuery'],
-        data:     ['MySQL', 'PostgreSQL', 'Redis', 'WebSockets', 'FCM'],
+        data:     ['MySQL', 'PostgreSQL', 'Redis', 'WebSockets', 'queues'],
         servers:  ['Linux', 'nginx', 'Apache', 'SSL', 'OVH', 'Oracle Cloud'],
         self_hosted: '4 VPS of my own + 3 client servers',
         years_in_production: 3
