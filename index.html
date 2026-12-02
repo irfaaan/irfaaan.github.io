@@ -373,10 +373,10 @@
               <p class="tl__stack"><span>Linux</span><span>nginx</span><span>WebSockets</span><span>SSL</span><span>InspIRCd</span></p>
             </div>
             <ul class="tl__points">
-              <li>Manage <strong>3 live OVH servers</strong> serving around <strong>400 concurrent users</strong>.</li>
+              <li>Manage <strong>3 live OVH servers</strong> serving around <strong>400 concurrent users</strong>. First ran these servers in 2018–19, brought back in 2024.</li>
+              <li>When <strong>Mibbit shut down its hosted webchat in August 2024</strong>, the network lost browser access overnight — I built a <strong>custom WebSocket bridge</strong> to replace it.</li>
               <li>Diagnosed and fixed InspIRCd stability problems, plus QwebIRC real-IP forwarding and SSL issues.</li>
-              <li>Built an AI moderation bot and a custom WebSocket bridge for the Mibbit widget.</li>
-              <li>Load-tested the stack up to <strong>800 concurrent users</strong> before sign-off.</li>
+              <li>Built an AI moderation bot, then load-tested the stack to <strong>800 concurrent users</strong> before sign-off.</li>
             </ul>
           </div>
         </li>
@@ -449,7 +449,7 @@
         <article class="card spot" data-case="ovh" tabindex="0" role="button" aria-label="Read the OVH infrastructure case study">
           <div class="card__top"><span class="card__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5-7.5-9.5V6L12 3z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span><span class="badge badge--live">Production</span></div>
           <h3>OVH IRC Infrastructure</h3>
-          <p>Three live servers at ~400 concurrent users. Crashing daemon, wrong client IPs, broken SSL — diagnosed and fixed, then load-tested to 800.</p>
+          <p>Three live servers at ~400 concurrent users. Crashing daemon, wrong client IPs, broken SSL — diagnosed and fixed. When Mibbit shut down in 2024 I built a WebSocket bridge to replace it.</p>
           <p class="tl__stack"><span>Linux</span><span>WebSockets</span><span>nginx</span><span>SSL</span></p>
           <span class="card__more">Read case study →</span>
         </article>
@@ -689,7 +689,10 @@
     <p>Three OVH servers carrying around <strong>400 concurrent users</strong>, and all three were unreliable. The InspIRCd daemon kept falling over, QwebIRC was logging every user under the proxy's address instead of their real IP, and SSL was misconfigured on top of it.</p>
     <h4>What I did</h4>
     <p>Traced the stability failures to their root cause and fixed them. Corrected real-IP forwarding so moderation could see who was actually connecting, then straightened out the SSL configuration across the stack.</p>
-    <p>Beyond the repairs I built an <strong>AI moderation bot</strong> to handle what the operators were doing by hand, and a <strong>custom WebSocket bridge</strong> so the Mibbit widget could talk to the servers properly.</p>
+    <p>Beyond the repairs I built an <strong>AI moderation bot</strong> to handle what the operators were doing by hand.</p>
+    <h4>When Mibbit went dark</h4>
+    <p>On <strong>30 August 2024</strong> Mibbit shut down its hosted webchat for good. Every user who reached the network through a browser lost access that day. I built a <strong>custom WebSocket bridge</strong> to stand in for it, so the web widget kept connecting to our servers as if nothing had changed.</p>
+    <p>I had first run these servers back in 2018–19 before stepping away; the shutdown is what brought me back to them in 2024.</p>
     <h4>Proving it</h4>
     <p>Rather than assume the fixes held, I load-tested the stack to <strong>800 concurrent users</strong> — double the live load — before signing it off.</p>
     <h4>Where it stands</h4>
