@@ -14,7 +14,6 @@ index.html                 the site
 assets/css/style.css       styles
 assets/js/main.js          navigation, scroll-spy, reveal-on-scroll
 assets/img/                favicon and social share image
-cv/cv.html                 CV source, laid out for A4
 cv/Muhammad-Irfan-CV.pdf   the CV served by the Download CV button
 ```
 
