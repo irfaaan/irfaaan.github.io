@@ -426,7 +426,7 @@
         data:     ['MySQL', 'PostgreSQL', 'Redis', 'WebSockets', 'FCM'],
         servers:  ['Linux', 'nginx', 'Apache', 'SSL', 'OVH', 'Oracle Cloud'],
         self_hosted: '4 VPS of my own + 3 client servers',
-        years_in_production: 2
+        years_in_production: 3
       }
     },
     infra: {

@@ -29,7 +29,7 @@
 
   --text:      #e9eff7;
   --text-dim:  #9cabbd;
-  --text-mute: #6b7a8f;
+  --text-mute: #8695aa;   /* lifted from #6b7a8f — that was 3.90:1, below AA */
 
   --accent:    #4d9fff;
   --accent-2:  #38d9a9;
